@@ -1,5 +1,5 @@
 .PHONY: all paper render verify verify-results verify-symbolic boundary diffexp2 \
-	reproduce-periods reproduce-monodromies reproduce differential-equation \
+	polylog-comparison reproduce-periods reproduce-monodromies reproduce differential-equation \
 	clean-tex
 
 PDF_DIR := output/pdf
@@ -48,6 +48,10 @@ verify-symbolic: diffexp2
 	$(WOLFRAM) derivations/verify_unequal_de.wls
 	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/verify_branch_prescription.wls
 
+polylog-comparison:
+	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
+	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls
+
 boundary:
 	$(PYTHON) derivations/maximal_four_boundary_mpmath.py \
 		--digits 360 --reported-digits 320 \
@@ -66,6 +70,7 @@ reproduce-periods: diffexp2 boundary
 	$(WOLFRAM) derivations/verify_period_coaction.wls
 	$(WOLFRAM) derivations/verify_discontinuity_cut_relations.wls
 	$(WOLFRAM) derivations/verify_one_loop_comparison.wls
+	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls
 
 reproduce-monodromies: diffexp2
 	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)

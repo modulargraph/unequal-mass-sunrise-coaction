@@ -22,6 +22,7 @@ artifactPaths = <|
   "CutRelations" -> {"output", "verification", "discontinuity_cut_relations.wl"},
   "OneLoop" -> {"output", "verification", "one_loop_comparison.wl"},
   "OneLoopPrecision" -> {"output", "verification", "one_loop_precision_audit.wl"},
+  "PolylogSunset" -> {"output", "verification", "polylog_sunset_comparison.wl"},
   "TransportedQuotient" -> {"output", "verification", "transported_discontinuity_quotient.wl"}
 |>;
 
@@ -135,7 +136,8 @@ Scan[
       allRecordedAssertionsPass[artifacts[name]]
     ]
   ],
-  {"CutRelations", "OneLoop", "OneLoopPrecision", "TransportedQuotient"}
+  {"CutRelations", "OneLoop", "OneLoopPrecision", "PolylogSunset",
+    "TransportedQuotient"}
 ];
 
 Print["PASS archived computational record"];

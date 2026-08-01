@@ -34,8 +34,8 @@ checks that:
 - the direct physical monodromy has the Cutkosky leading value;
 - the regular seven-period basis has rank seven;
 - the sequential transports retain at least 100 useful digits; and
-- every assertion recorded by the cut, one-loop, and transported-quotient
-  verifiers passes.
+- every assertion recorded by the cut, one-loop, polylogarithmic-sunset, and
+  transported-quotient verifiers passes.
 
 This check is designed to finish quickly and does not load DiffExp2.
 
@@ -56,6 +56,7 @@ The complete calculation proceeds in the following order.
 | Coaction check | `verify_period_coaction.wls` | `output/verification/period_coaction_epsilon4.wl` |
 | Cut/discontinuity identities | `verify_discontinuity_cut_relations.wls` | `output/verification/discontinuity_cut_relations.wl` |
 | One-loop comparison | `verify_one_loop_comparison.wls` | `output/verification/one_loop_comparison.wl` |
+| Polylog sunset control | `verify_polylog_sunset_comparison.wls` | `output/verification/polylog_sunset_comparison.wl` |
 | Direct physical loop | `transport_path_discontinuities.wls` | `output/transport/path_discontinuity_transport.wl` |
 | Return certification | `refine_direct_physical_return.wls` | `output/transport/path_discontinuity_return_refinement.wl` |
 | Regular period basis | `build_regular_period_basis.wls` | `output/transport/equal_mass_regular_period_basis.wl` |

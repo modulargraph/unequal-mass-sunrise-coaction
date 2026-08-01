@@ -1185,9 +1185,11 @@ maximal cut.  There is no additional single--double-cut combination and
 hence no literal continuation of the one-loop identity in this period
 matrix.
 
-A useful comparison is the one-mass two-loop sunset of
-Ref.~\cite{Abreu:2021coaction}.  In the notation and normalization of
-Eqs.~(4.19)--(4.21) of that reference, its two maximal cycles satisfy
+A useful control case is the one-mass two-loop sunset of
+Ref.~\cite{Abreu:2021coaction}, with one massive and two massless
+propagators.  It has two master integrals, both in the top sector, while all
+pinches are scaleless.  In the notation and normalization of that reference,
+its two maximal cycles satisfy
 \begin{align}
  S^{(i)}
  &=\mathcal C_{123}^{(1)}S^{(i)}
@@ -1203,16 +1205,59 @@ Eqs.~(4.19)--(4.21) of that reference, its two maximal cycles satisfy
  &\sim-4\eps\mathcal C_{123}^{(1)}S^{(i)}.
  \label{eq:one-mass-sunset-relations}
 \end{align}
-There \(\sim\) leaves the overall normalization of \(\Disc\) unspecified.
-With the normalized operator \eqref{eq:normalized-discontinuity}, the factor
-of \(\eps\) is removed and the relative coefficient \(-4\) agrees with
-\eqref{eq:p-discontinuity-cut}.  The physical sunrise cut crosses all three
-parallel edges, as required to disconnect the graph.
+The first relation can be made exact.  With \(z=p^2/m^2\), Pfaff's
+transformation of the two Gauss functions gives, on the rim
+\(\arg(z-1)=+\pi\),
+\begin{equation}
+ \mathcal C_{123}^{(1)}S^{(i)}
+ +\mathcal C_{123}^{(2)}S^{(i)}
+ =e^{-2\pi\ii\eps}\frac{\sin(2\pi\eps)}{2\pi\eps}S^{(i)}.
+ \label{eq:one-mass-exact-connection}
+\end{equation}
+The opposite rim conjugates the phase.  Equation
+\eqref{eq:one-mass-sunset-relations} follows to every order because the
+nonconstant part of the prefactor lies in \(\ii\pi\mathcal A\).  Moreover,
+with
+\(\Disc_+S=S(p^2+\ii0)-S(p^2-\ii0)\), direct continuation through
+\(p^2=m^2\) gives
+\begin{equation}
+ \Disc_+S^{(i)}=8\pi\ii\eps\,
+ \mathcal C_{123}^{(1)}S^{(i)}.
+ \label{eq:one-mass-exact-discontinuity}
+\end{equation}
+Reversing the rim difference yields the relative coefficient \(-4\eps\)
+after division by \(2\pi\ii\), as in
+\eqref{eq:one-mass-sunset-relations}; the symbol \(\sim\) there leaves this
+overall convention unspecified.  Thus the one-mass relations are correct,
+but their maximal-cut spanning property uses the absence of nonzero
+subtopologies.
 
-The two-term spanning relation in
-\eqref{eq:one-mass-sunset-relations} does not extend to the complete
-three-mass family.  Let \(\rho_{\rm sub}\) project a period column onto the
-first three, subtopology, rows of \eqref{eq:leading-period-matrix}.  Then
+The two-mass sunset of the same reference is the decisive intermediate
+case.  It has two massive and one massless propagator and still expands in
+multiple polylogarithms, but its master vector contains three top-sector
+integrals and a double tadpole \(J\).  There are three independent maximal
+contours and a fourth contour \(\mathcal C_{12}\) cutting only the two massive
+propagators.  Its coaction has the form
+\begin{equation}
+ \Delta S^{(i)}
+ =J\otimes\left(\mathcal C_{12}+\sum_{a=1}^3
+     \mathcal C_{123}^{(a)}\right)S^{(i)}
+ +\sum_{a=1}^3 S^{(a)}\otimes
+     \mathcal C_{123}^{(a)}S^{(i)}.
+ \label{eq:two-mass-polylog-coaction}
+\end{equation}
+Every maximal-cut column has zero \(J\) component, so those three columns
+span only the top-sector subsystem.  Equivalently, the scalar Appell-
+\(F_4\) system has four local branches, while the extra differential equation
+obeyed by maximal cuts annihilates only the first three.  The fourth branch is
+the non-maximal, double-tadpole direction supplied by \(\mathcal C_{12}\).
+Consequently the full-space obstruction already occurs in a
+polylogarithmic family: ellipticity changes the top-sector periods, but it is
+not what prevents maximal cuts from spanning surviving subtopologies.
+
+The same sector-support argument applies to the complete three-mass family.
+Let \(\rho_{\rm sub}\) project a period column onto the first three,
+subtopology, rows of \eqref{eq:leading-period-matrix}.  Then
 \begin{equation}
  \begin{aligned}
  \rho_{\rm sub}P_{XXX_j}^{(0)}&=0\quad(j=1,\ldots,4),\\
@@ -1422,6 +1467,10 @@ statements are verified through \(\eps^4\).  It also marks the limit of the
 one-loop analogy.  The universal one-loop relation between the uncut integral
 and its single and double cuts fails because the sunrise contains simpler
 integrals with one propagator removed, which maximal cuts cannot reproduce.
+This is a sector effect, not an elliptic one: the same missing direction is
+already present in the polylogarithmic sunset with two massive and one
+massless propagator, whereas it disappears in the one-mass degeneration
+because the pinches become scaleless.
 Relations seen only after discarding these simpler integrals at leading order
 are not contour identities and their coefficients need not persist.  Thus
 boundary transport provides the required cut basis, but its pairing must be

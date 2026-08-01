@@ -30,6 +30,11 @@ single stage.
   mass-phase normalizations and checks the full \(i\pi\mathcal A\) quotient.
 - `verify_one_loop_comparison.wls` tests which one-loop cut relations persist
   in the sunrise family.
+- `verify_polylog_sunset_comparison.wls` independently checks the one- and
+  two-mass polylogarithmic sunset examples, including the exact Gauss
+  connection factor, the physical discontinuity, and the missing fourth
+  Appell-\(F_4\) direction.  See `POLYLOG_SUNSET_COMPARISON.md` for the
+  derivation.
 
 ## Direct monodromy transports
 

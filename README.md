@@ -79,6 +79,9 @@ when needed. On Apple Silicon the Makefile uses the installation selected by
 # Fast symbolic and branch-convention checks
 make verify-symbolic
 
+# Independent polylogarithmic one-/two-mass sunset control calculation
+make polylog-comparison
+
 # Boundaries, period matrix, PSLQ, coaction, and cut identities
 make reproduce-periods
 
