@@ -8,6 +8,7 @@
 \usepackage{array,tabularx}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{tikz}
 \usepackage[hidelinks]{hyperref}
 
 \allowdisplaybreaks
@@ -24,13 +25,48 @@
 \newcommand{\order}{\mathcal{O}}
 \newcommand{\gtilde}{\widetilde{\gamma}}
 
+\definecolor{cutred}{RGB}{170,35,50}
+\tikzset{
+  coaction graph/.style={line width=.55pt,line cap=round,line join=round},
+  coaction vertex/.style={circle,fill=black,inner sep=1.15pt},
+  coaction cycle/.style={draw=cutred,text=cutred,rounded corners=1pt,
+    fill=white,inner xsep=2pt,inner ysep=.6pt,font=\scriptsize},
+  coaction base/.style={draw=black!45,text=black,rounded corners=1pt,
+    fill=white,inner xsep=2pt,inner ysep=.6pt,font=\scriptsize}
+}
+\newcommand{\sunrisegraph}[3]{%
+ \begin{tikzpicture}[baseline=-.55ex,x=.36cm,y=.31cm]
+  \coordinate (L) at (0,0); \coordinate (R) at (2.5,0);
+  \draw[coaction graph] (-.55,0)--(L);
+  \draw[coaction graph] (R)--(3.05,0);
+  \draw[coaction graph] (L) .. controls (.65,1.05) and (1.85,1.05) .. (R);
+  \draw[coaction graph] (L)--(R);
+  \draw[coaction graph] (L) .. controls (.65,-1.05) and (1.85,-1.05) .. (R);
+  \node[coaction vertex] at (L){}; \node[coaction vertex] at (R){};
+  \node[font=\scriptsize,anchor=south] at (1.25,1.08) {$#1$};
+  \node[#3,anchor=west] at (3.18,0) {$#2$};
+ \end{tikzpicture}%
+}
+\newcommand{\doubletadpolegraph}[4]{%
+ \begin{tikzpicture}[baseline=-.55ex,x=.36cm,y=.31cm]
+  \coordinate (V) at (1.25,0);
+  \draw[coaction graph] (-.55,0)--(3.05,0);
+  \draw[coaction graph] (V) .. controls (.40,1.22) and (2.10,1.22) .. (V);
+  \draw[coaction graph] (V) .. controls (.40,-1.22) and (2.10,-1.22) .. (V);
+  \node[coaction vertex] at (V){};
+  \node[font=\scriptsize,anchor=south] at (1.25,1.08) {$#1$};
+  \node[font=\scriptsize,anchor=north] at (1.25,-1.08) {$G/#2$};
+  \node[#4,anchor=west] at (3.18,0) {$#3$};
+ \end{tikzpicture}%
+}
+
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{corollary}[proposition]{Corollary}
 
 \title{\bfseries Boundary transport and a diagrammatic coaction\\
 for the unequal-mass sunrise family}
 \author{Martijn Hidding}
-\date{\textit{Draft --- 1 August 2026}}
+\date{\textit{Draft 1.1 --- 1 August 2026}}
 
 \begin{document}
 
@@ -63,7 +99,8 @@ precise departure from the fixed homology relations available at one loop.
 The diagrammatic coaction organizes a Feynman integral together with cuts of
 the same graph into a tensor structure compatible with differential
 equations and discontinuities
-\cite{Abreu:2017ptx,Abreu:2017enx,Abreu:2017jhep}.  At one loop,
+\cite{Abreu:2014,Abreu:2017ptx,Abreu:2017enx,Abreu:2017jhep,
+Abreu:2021coaction}.  At one loop,
 compactified residue geometry supplies both explicit homology relations and
 fixed scalar corrections that make cut contours dual to pinched integrands.
 These corrections are the familiar \(0,1/2\) deformation rule.  Beyond one
@@ -71,10 +108,12 @@ loop, sectors may contain several master integrands and the relevant
 pairings become matrix valued.  The useful cuts are also defined near
 different singular points, so they cannot be compared directly.
 
-The unequal-mass sunrise is an unusually clean elliptic test.  It has seven
-master integrals, admits an \(\eps\)-form in coordinates on
-\(\overline{\mathcal M}_{1,3}\), and reduces to a three-master system on the
-equal-mass locus \cite{Bogner:2019lfa}.  We use this degeneration as a common
+The sunrise has long served as a basic elliptic Feynman integral
+\cite{Laporta:2004rb,Adams:2013nia,Bloch:2013tra,Broedel:2017kkb}.
+With unequal masses it has seven master integrals, admits an \(\eps\)-form in
+coordinates on \(\overline{\mathcal M}_{1,3}\), and reduces to a
+three-master system on the equal-mass locus \cite{Bogner:2019lfa}.  We use
+this degeneration as a common
 boundary problem: a sufficiently large collection of uncut and cut solutions
 is transported to one tangential point, where linear algebra exposes the
 independent cycles.  Graph-maximal cuts of course vanish on proper-sector
@@ -83,6 +122,17 @@ whether, after sector-maximal cuts from every surviving sector have been
 included, their pairing admits the fixed contour deformations and homology
 relations familiar at one loop.
 
+The equal-mass boundary construction---including closed-form cut data,
+transport to \(p^2=0\), leading-period dualization, and a graphical
+coaction---was presented in Chapter~7 and Appendix~C of
+Ref.~\cite{Hidding:2021thesis}.  The present work extends that construction
+to the complete seven-master unequal-mass family, for which the proper
+sectors and four inequivalent maximal contours must be transported together.
+Functional and motivic coactions for sunrise periods have also been studied
+from complementary viewpoints \cite{Forum:2022,Tapuskovic:2023}.  Here the
+de Rham entries are explicit canonical integrands and the Betti entries are
+the transported cut-contour packets.
+
 We derive boundary conditions for the uncut integral, the three one-line
 cuts, the three two-line cuts, and four independent maximal contours.  Three
 features require separate treatment.  Contour orientations and
@@ -90,7 +140,9 @@ Wick-rotation phases must be compatible; one useful maximal contour
 degenerates in the equal-mass limit; and the fourth maximal contour ends at
 infinity, where a dotted representative requires endpoint subtraction and
 analytic continuation.  Parametric and Baikov representations fix these
-data before numerical transport.
+data before numerical transport.  The appearance of four independent
+maximal solutions agrees with the different-mass maximal-cut analysis of
+Ref.~\cite{Caleca:2024}.
 
 Transporting the eleven columns to the same equal-mass tangential point
 gives an overcomplete \(7\times11\) period matrix of rank seven.  Its
@@ -119,7 +171,10 @@ the transported periods,
 where \(\{\omega_i\}\) is the canonical integrand basis and
 \(\{\Gamma_i\}\) is the leading dual representative packet constructed
 below.  This statement is conditional on the standard coaction of the
-boundary periods; the canonical differential equation then transports it.
+boundary periods \cite{Abreu:2020positive}; the canonical differential
+equation then transports it.  We give its sector-complete graphical form,
+with each right entry labelled by the complete deformed relative cycle
+rather than by a propagator subset alone.
 We also identify mass and momentum discontinuities with cut columns and
 verify the period, cut, quotient, and monodromy identities through
 \(\eps^4\).  One- and two-mass polylogarithmic sunsets provide controls:
@@ -192,7 +247,8 @@ Integration-by-parts reduction gives
  \label{eq:exact-de}
 \end{equation}
 where the four \(A_i\) are rational \(7\times7\) matrices.  We generated them
-from the family in \eqref{eq:denominators} with FIRE~7.  Two compact checks
+from the family in \eqref{eq:denominators} with FIRE~7
+\cite{Smirnov:2025fire}.  Two compact checks
 are worth recording.  The undotted row is
 \begin{equation}
  \frac{\partial S_{111}}{\partial p^2}
@@ -218,7 +274,9 @@ three-master equal-mass system.
 
 \subsection{Canonical boundary basis}
 
-The canonical basis of Ref.~\cite{Bogner:2019lfa} simplifies at
+Following the canonical differential-equation strategy
+\cite{Henn:2013,Adams:2018epsilon}, the basis of
+Ref.~\cite{Bogner:2019lfa} simplifies at
 \(p^2=x\to0^+\), \(m_i^2=1\), to
 \begin{equation}
 \begin{aligned}
@@ -457,6 +515,11 @@ of a coaction.  In this paper the coaction follows separately from
 \section{Boundary conditions from regions and Baikov cuts}
 \label{sec:boundaries}
 
+The cut representations below use standard Baikov and maximal-cut
+constructions \cite{Frellesvig:2017,Harley:2017,Primo:2016}.  Their endpoint
+normalizations are derived rather than inferred from the differential
+equation.
+
 \subsection{Frobenius data}
 
 All asymptotic boundaries are encoded as Frobenius series.  If \(y=0\) is a
@@ -541,7 +604,9 @@ transported period matrix.
 
 \subsection{Uncut boundary from expansion by regions}
 
-The region calculation starts from the projective Symanzik representation
+We use expansion by regions in its parametric form
+\cite{Beneke:1997}.  The calculation starts from the projective Symanzik
+representation
 \begin{equation}
  S_{111}
  =
@@ -565,7 +630,8 @@ where
 The sign of the infinitesimal part in
 \eqref{eq:parametric-sunrise} fixes all phases below.
 
-At equal mass and \(p^2=-1/y\), \(y\to0^+\), the Newton polytope gives seven
+At equal mass and \(p^2=-1/y\), \(y\to0^+\), the Newton polytope
+\cite{Pak:2010} gives seven
 projective scalings.  One convenient set of representatives is
 \begin{equation}
 \begin{gathered}
@@ -729,7 +795,9 @@ propagators gives the other one- and two-line cuts.
 
 \subsection{Common maximal-cut representation}
 
-For all triple cuts, introduce the Euclidean Baikov variables
+The four independent contour classes agree with the maximal-cut solution
+count of Ref.~\cite{Caleca:2024}.  For all triple cuts, introduce the
+Euclidean Baikov variables
 \[
  s=k_2^2,\qquad s_2=k_2\!\cdot p_E,\qquad
  s_3=k_1^2,\qquad s_4=k_1\!\cdot k_2 .
@@ -928,25 +996,35 @@ that turns the boundary calculation into a single period problem, rather
 than merely a numerical convenience.
 
 A maximal-cut packet cannot be generated by permuting the masses in a single
-cut.  At the equal-mass endpoint the top-sector period space transforms under
-mass permutations as
+cut.  At equal masses the scalar labels in the top-sector basis decompose as
 \begin{equation}
- V_{\mathrm{top}}\simeq\mathbf 1^{\oplus2}\oplus\mathbf 2.
+ (B_4,B_7)\sim\mathbf 1^{\oplus2},\qquad
+ (B_5,B_6)\sim\mathbf 2.
  \label{eq:top-sector-permutation-representation}
 \end{equation}
-The orbit of one period vector therefore contains only one fixed linear
-combination of the two singlet directions and at most the standard doublet:
-its span has dimension at most three, and only one when the cut is itself
-symmetric.  Four independent maximal periods are required.  The missing
-data are carried by inequivalent relative cycles, including the degenerating
-interval and the contour ending at infinity, and must be seeded before
-transport.  This distinction is visible directly in the four top-sector
-rows of \eqref{eq:leading-period-matrix}.
+For the oriented forms and relative cycles entering the period pairing, odd
+permutations also reverse orientation.  Applying the determinant-twisted
+pullback/pushforward framework of Ref.~\cite{Duhr:2026symmetries} to the
+basis labels in \eqref{eq:top-sector-permutation-representation} gives
+\(H_{\mathrm{top}}\simeq\mathrm{sgn}^{\oplus2}\oplus\mathbf2\); removing
+the orientation character twists this result back to
+\(\mathbf1^{\oplus2}\oplus\mathbf2\).  In either
+convention, the orbit of one vector selects only one direction in the
+multiplicity space of the two one-dimensional summands and at most the
+standard doublet, so its span has dimension at most three.  A setwise
+\(S_3\)-invariant cut has a one-dimensional orbit, alternating in the
+oriented convention.  The full four-dimensional maximal-period pairing
+therefore requires inequivalent relative cycles, including the degenerating
+interval and the contour ending at infinity, rather than mass relabellings.
+This specialized generic fiber should not be confused with the two-master
+top sector obtained by imposing equal masses before IBP reduction
+\cite{Duhr:2026symmetries}.
 
 We transport with the recurrence-based series algorithm implemented in
 DiffExp2 \cite{Hidding:2021bpa}.  The exact unequal-mass connection is used
 for the fourth contour; on the equal-mass line the connection splits into a
-three-dimensional symmetric block and a four-dimensional standard block.
+three-dimensional scalar-symmetric block and a four-dimensional block
+comprising two copies of the standard doublet.
 This decomposition reduces the cost without changing the solution.
 
 For real-line transport the branch prescription is
@@ -1175,7 +1253,8 @@ quotient is
 \end{equation}
 Thus at weight \(w\) one may discard \(\ii\pi\) times \emph{any} element of
 \(\mathcal A_{w-1}\), not merely a scalar multiple of \(\ii\pi\).
-Substitution of the exact PSLQ reconstruction shows that each residual in
+Substitution of the exact PSLQ reconstruction \cite{Ferguson:1999} shows
+that each residual in
 \eqref{eq:cut-relations} belongs to this ideal coefficient by coefficient
 through \(\eps^4\), including every power of the boundary logarithm.  The
 fixed leading relation vectors therefore remain valid in
@@ -1225,9 +1304,80 @@ the induced coaction \eqref{eq:matrix-coaction} on the normalized transported
 period algebra, conditional on the boundary coaction
 \eqref{eq:boundary-coaction}.
 
+\subsection{Graphical form of the induced coaction}
+\label{sec:diagrammatic-form}
+
+The matrix formula has a literal graph-level reading when the canonical
+integrand and the complete deformed cycle are both retained as graphical
+labels.  This extends the equal-mass graphical construction of
+Ref.~\cite{Hidding:2021thesis} and follows the form--contour convention of
+Refs.~\cite{Abreu:2020positive,Abreu:2021coaction}.  Put
+\(\kappa=(2,1,3)\), so the three proper-sector forms are represented by
+\(G/e_{\kappa_a}\), while \(\omega_4,\ldots,\omega_7\) label the four
+canonical sunrise forms.  The three sunrise edges inherit the denominator
+and mass labels \((D_i,m_i)\) of \eqref{eq:denominators}, which are suppressed
+in the repeated glyphs.  In particular, the last three form labels denote the
+linear combinations in \eqref{eq:canonical-boundary-basis}, not a single
+dotted graph.  With the fixed leading dual representatives
+\eqref{eq:dual-contours}, Eq.~\eqref{eq:diagrammatic-coaction-intro} splits
+into the two graphical identities in Fig.~\ref{fig:diagrammatic-coaction}.
+
+\begin{figure}[htbp]
+\centering
+\small
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{4pt}
+\begin{align}
+ \Delta_{\rm ind}\,
+ \doubletadpolegraph{\omega_i}{e_{\kappa_i}}{\gamma}{coaction base}
+ &={}
+ \sum_{a=1}^{3}
+ \doubletadpolegraph{\omega_a}{e_{\kappa_a}}{\gamma}{coaction base}
+ \mathbin{\otimes}
+ \doubletadpolegraph{\omega_i}{e_{\kappa_i}}{\Gamma_a}{coaction cycle},
+ \qquad i=1,2,3,
+ \label{eq:graphical-coaction-lower}\\[2mm]
+ \Delta_{\rm ind}\,
+ \sunrisegraph{\omega_i}{\gamma}{coaction base}
+ &={}
+ \sum_{a=1}^{3}
+ \doubletadpolegraph{\omega_a}{e_{\kappa_a}}{\gamma}{coaction base}
+ \mathbin{\otimes}
+ \sunrisegraph{\omega_i}{\Gamma_a}{coaction cycle}
+ \nonumber\\[-1mm]
+ &\quad+{}
+ \sum_{a=4}^{7}
+ \sunrisegraph{\omega_a}{\gamma}{coaction base}
+ \mathbin{\otimes}
+ \sunrisegraph{\omega_i}{\Gamma_a}{coaction cycle},
+ \qquad i=4,\ldots,7.
+ \label{eq:graphical-coaction-top}
+\end{align}
+\caption{Graphical form of the induced, sector-complete period coaction.
+The black label specifies the base contour and the red outlined label the
+complete deformed relative cycle.  Thus \(\Gamma_a\) denotes the combination
+in \eqref{eq:dual-contours}, not one raw propagator cut.}
+\label{fig:diagrammatic-coaction}
+\end{figure}
+
+The cycle labels are essential.  All four primitive maximal contours cut the
+same three propagators, but they are inequivalent relative cycles
+\(XXX_1,\ldots,XXX_4\); ordinary cut topology cannot distinguish them.
+Moreover, none of \(\Gamma_1,\ldots,\Gamma_7\) should be read as a single raw
+cut: each is exactly the linear combination in \eqref{eq:dual-contours}.
+Equations \eqref{eq:graphical-coaction-lower} and
+\eqref{eq:graphical-coaction-top} are therefore a graphical rendering of the
+computed period pairing, not a topology-only rule.  The subscript ``ind''
+records the same boundary-coaction assumption as
+\eqref{eq:boundary-coaction}; replacing every labelled graph by its integral
+recovers \eqref{eq:matrix-coaction}.
+
 \subsection{Discontinuities as cut contours}
 \label{sec:discontinuities}
 
+Discontinuities of the sunrise can be treated through cuts and dispersion
+relations \cite{Cutkosky:1960sp,Remiddi:2016}.  We keep the based path data
+explicit because the transported contour depends on the continuation stem.
 Let \(M_z^{\circlearrowright}\) denote clockwise analytic continuation
 around a branch point, with the stem fixed by the Feynman prescription.  We
 use
@@ -1275,9 +1425,11 @@ With the clockwise orientation, coefficient by coefficient in \(\eps\),
  \qquad
  \widehat{\Disc}_{m_2^2}\gtilde_{000}=\gtilde_{0X0},
  \qquad
- \widehat{\Disc}_{m_3^2}\gtilde_{000}=\gtilde_{00X}.
- \label{eq:mass-discontinuity-cuts}
+\widehat{\Disc}_{m_3^2}\gtilde_{000}=\gtilde_{00X}.
+\label{eq:mass-discontinuity-cuts}
 \end{equation}
+This is the two-loop sunrise realization of the internal-mass
+discontinuity/cut relation discussed at one loop in Ref.~\cite{Abreu:2015}.
 
 For the physical three-particle discontinuity, the Cutkosky deltas carry
 the positive-energy restrictions appropriate to the chosen energy flow;
@@ -1300,7 +1452,9 @@ all-order cycle identity
 \end{equation}
 
 We also evaluate the corresponding based lollipop directly, rather than
-replacing it by the local identity \eqref{eq:p-discontinuity-cut}.  The
+replacing it by the local identity \eqref{eq:p-discontinuity-cut}; see
+Ref.~\cite{Britto:2026tracking} for the general based-continuation
+framework.  The
 outgoing stem crosses all three
 pseudothresholds and the physical threshold on the upper rim; the returning
 stem changes only the physical-threshold rim.  Keeping every rim unchanged
@@ -1355,7 +1509,9 @@ quotient \eqref{eq:mod-ipi-quotient}.  By the exact one-line identities, the
 same is true of the half-sum of the three single-mass discontinuities.
 
 We next consider a second monodromy after the physical \(p^2\)
-discontinuity, normalizing the first monodromy only.  The sequential
+discontinuity, normalizing the first monodromy only.  Sequential cuts and
+monodromies are discussed generally in
+Refs.~\cite{Abreu:2014,Bourjaily:2020}.  The sequential
 based-loop column is
 \begin{equation}
  \widehat\Disc_{b\leftarrow p^2}F
@@ -1500,8 +1656,10 @@ all-order homology relation
  +\sum_{\substack{e,f\in E_G\\e<f}}\mathcal C_{ef}J_G
  =-\eps J_G
  \pmod{\ii\pi}
- \label{eq:one-loop-single-double}
+\label{eq:one-loop-single-double}
 \end{equation}
+This parameter-space homology identity is derived in
+Ref.~\cite{Britto:2023cuts}.
 These formulas underlie the one-loop diagrammatic coaction
 \cite{Abreu:2017ptx,Abreu:2017jhep}.  They accompany two further facts:
 \begin{equation}
@@ -1929,10 +2087,22 @@ reproducibility scripts, performing numerical cross-checks, and preparing the
 manuscript.  The author takes full responsibility for the content.
 
 \newpage
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \small
 \setlength{\itemsep}{0pt}
 \setlength{\parsep}{0pt}
+
+\bibitem{Abreu:2014}
+S.~Abreu, R.~Britto, C.~Duhr, and E.~Gardi,
+\emph{From multiple unitarity cuts to the coproduct of Feynman integrals},
+JHEP \textbf{10} (2014) 125,
+\href{https://arxiv.org/abs/1401.3546}{arXiv:1401.3546}.
+
+\bibitem{Abreu:2015}
+S.~Abreu, R.~Britto, and H.~Gr\"onqvist,
+\emph{Cuts and coproducts of massive triangle diagrams},
+JHEP \textbf{07} (2015) 111,
+\href{https://arxiv.org/abs/1504.00206}{arXiv:1504.00206}.
 
 \bibitem{Abreu:2017ptx}
 S.~Abreu, R.~Britto, C.~Duhr, and E.~Gardi,
@@ -1954,23 +2124,68 @@ case},
 JHEP \textbf{12} (2017) 090,
 \href{https://arxiv.org/abs/1704.07931}{arXiv:1704.07931}.
 
+\bibitem{Abreu:2020positive}
+S.~Abreu, R.~Britto, C.~Duhr, E.~Gardi, and J.~Matthew,
+\emph{From positive geometries to a coaction on hypergeometric functions},
+JHEP \textbf{02} (2020) 122,
+\href{https://arxiv.org/abs/1910.08358}{arXiv:1910.08358}.
+
 \bibitem{Abreu:2021coaction}
 S.~Abreu, R.~Britto, C.~Duhr, E.~Gardi, and J.~Matthew,
 \emph{The diagrammatic coaction beyond one loop},
 JHEP \textbf{10} (2021) 131,
 \href{https://arxiv.org/abs/2106.01280}{arXiv:2106.01280}.
 
-\bibitem{Duhr:2025twisted}
-C.~Duhr, F.~Porkert, C.~Semper, and S.~F.~Stawinski,
-\emph{Twisted Riemann bilinear relations and Feynman integrals},
-JHEP \textbf{03} (2025) 019,
-\href{https://arxiv.org/abs/2407.17175}{arXiv:2407.17175}.
+\bibitem{Britto:2023cuts}
+R.~Britto,
+\emph{Generalized cuts of Feynman integrals in parameter space},
+Phys.\ Rev.\ Lett.\ \textbf{131} (2023) 091601,
+\href{https://arxiv.org/abs/2305.15369}{arXiv:2305.15369}.
 
-\bibitem{Matthew:2020thesis}
-J.~C.~Matthew,
-\emph{Diagrammatic coaction of two-loop Feynman integrals},
-Ph.D. thesis, University of Edinburgh (2020),
-\href{https://doi.org/10.7488/era/606}{doi:10.7488/era/606}.
+\bibitem{Britto:2026tracking}
+R.~Britto and H.~S.~Hannesdottir,
+\emph{Tracking discontinuities in parameter space},
+JHEP \textbf{02} (2026) 094,
+\href{https://arxiv.org/abs/2510.14087}{arXiv:2510.14087}.
+
+\bibitem{Bourjaily:2020}
+J.~L.~Bourjaily, H.~S.~Hannesdottir, A.~J.~McLeod,
+M.~D.~Schwartz, and C.~Vergu,
+\emph{Sequential discontinuities of Feynman integrals and the monodromy
+group},
+JHEP \textbf{01} (2021) 205,
+\href{https://arxiv.org/abs/2007.13747}{arXiv:2007.13747}.
+
+\bibitem{Hidding:2021thesis}
+M.~Hidding,
+\emph{Computational and mathematical aspects of Feynman integrals},
+Ph.D. thesis, Trinity College Dublin (2021),
+\href{https://hdl.handle.net/2262/94210}{hdl:2262/94210}.
+
+\bibitem{Laporta:2004rb}
+S.~Laporta and E.~Remiddi,
+\emph{Analytic treatment of the two loop equal mass sunrise graph},
+Nucl.\ Phys.\ B \textbf{704} (2005) 349--386,
+\href{https://arxiv.org/abs/hep-ph/0406160}{arXiv:hep-ph/0406160}.
+
+\bibitem{Adams:2013nia}
+L.~Adams, C.~Bogner, and S.~Weinzierl,
+\emph{The two-loop sunrise graph with arbitrary masses},
+J.\ Math.\ Phys.\ \textbf{54} (2013) 052303,
+\href{https://arxiv.org/abs/1302.7004}{arXiv:1302.7004}.
+
+\bibitem{Bloch:2013tra}
+S.~Bloch and P.~Vanhove,
+\emph{The elliptic dilogarithm for the sunset graph},
+J.\ Number Theory \textbf{148} (2015) 328--364,
+\href{https://arxiv.org/abs/1309.5865}{arXiv:1309.5865}.
+
+\bibitem{Broedel:2017kkb}
+J.~Broedel, C.~Duhr, F.~Dulat, and L.~Tancredi,
+\emph{Elliptic polylogarithms and iterated integrals on elliptic curves II:
+an application to the sunrise integral},
+Phys.\ Rev.\ D \textbf{97} (2018) 116009,
+\href{https://arxiv.org/abs/1712.07095}{arXiv:1712.07095}.
 
 \bibitem{Bogner:2019lfa}
 C.~Bogner, S.~M\"uller-Stach, and S.~Weinzierl,
@@ -1978,6 +2193,107 @@ C.~Bogner, S.~M\"uller-Stach, and S.~Weinzierl,
 on \(\overline{\mathcal M}_{1,3}\)},
 Nucl.\ Phys.\ B \textbf{954} (2020) 114991,
 \href{https://arxiv.org/abs/1907.01251}{arXiv:1907.01251}.
+
+\bibitem{Forum:2022}
+A.~Forum and M.~von Hippel,
+\emph{A symbol and coaction for higher-loop sunrise integrals},
+SciPost Phys.\ Core \textbf{6} (2023) 050,
+\href{https://arxiv.org/abs/2209.03922}{arXiv:2209.03922}.
+
+\bibitem{Tapuskovic:2023}
+M.~Tapu\v{s}kovi\'c,
+\emph{The cosmic Galois group, the sunrise Feynman integral, and the relative
+completion of \(\Gamma_1(6)\)},
+Commun.\ Number Theory Phys.\ \textbf{18} (2024) 261--326,
+\href{https://arxiv.org/abs/2303.17534}{arXiv:2303.17534}.
+
+\bibitem{Henn:2013}
+J.~M.~Henn,
+\emph{Multiloop integrals in dimensional regularization made simple},
+Phys.\ Rev.\ Lett.\ \textbf{110} (2013) 251601,
+\href{https://arxiv.org/abs/1304.1806}{arXiv:1304.1806}.
+
+\bibitem{Adams:2018epsilon}
+L.~Adams and S.~Weinzierl,
+\emph{The \(\varepsilon\)-form of the differential equations for Feynman
+integrals in the elliptic case},
+Phys.\ Lett.\ B \textbf{781} (2018) 270--278,
+\href{https://arxiv.org/abs/1802.05020}{arXiv:1802.05020}.
+
+\bibitem{Smirnov:2025fire}
+A.~V.~Smirnov and M.~Zeng,
+\emph{FIRE 7: Automatic reduction with modular approach},
+Comput.\ Phys.\ Commun.\ \textbf{325} (2026) 110200,
+\href{https://arxiv.org/abs/2510.07150}{arXiv:2510.07150}.
+
+\bibitem{Frellesvig:2017}
+H.~Frellesvig and C.~G.~Papadopoulos,
+\emph{Cuts of Feynman integrals in Baikov representation},
+JHEP \textbf{04} (2017) 083,
+\href{https://arxiv.org/abs/1701.07356}{arXiv:1701.07356}.
+
+\bibitem{Harley:2017}
+M.~Harley, F.~Moriello, and R.~M.~Schabinger,
+\emph{Baikov--Lee representations of cut Feynman integrals},
+JHEP \textbf{06} (2017) 049,
+\href{https://arxiv.org/abs/1705.03478}{arXiv:1705.03478}.
+
+\bibitem{Primo:2016}
+A.~Primo and L.~Tancredi,
+\emph{On the maximal cut of Feynman integrals and the solution of their
+differential equations},
+Nucl.\ Phys.\ B \textbf{916} (2017) 94--116,
+\href{https://arxiv.org/abs/1610.08397}{arXiv:1610.08397}.
+
+\bibitem{Caleca:2024}
+F.~Caleca and E.~Remiddi,
+\emph{The maxcut of the sunrise with different masses in the continuous
+Minkoskean dimensional regularisation},
+Nucl.\ Phys.\ B \textbf{1009} (2024) 116733,
+\href{https://arxiv.org/abs/2407.13378}{arXiv:2407.13378}.
+
+\bibitem{Remiddi:2016}
+E.~Remiddi and L.~Tancredi,
+\emph{Differential equations and dispersion relations for Feynman
+amplitudes: the two-loop massive sunrise and the kite integral},
+Nucl.\ Phys.\ B \textbf{907} (2016) 400--444,
+\href{https://arxiv.org/abs/1602.01481}{arXiv:1602.01481}.
+
+\bibitem{Beneke:1997}
+M.~Beneke and V.~A.~Smirnov,
+\emph{Asymptotic expansion of Feynman integrals near threshold},
+Nucl.\ Phys.\ B \textbf{522} (1998) 321--344,
+\href{https://arxiv.org/abs/hep-ph/9711391}{arXiv:hep-ph/9711391}.
+
+\bibitem{Pak:2010}
+A.~Pak and A.~Smirnov,
+\emph{Geometric approach to asymptotic expansion of Feynman integrals},
+Eur.\ Phys.\ J.\ C \textbf{71} (2011) 1626,
+\href{https://arxiv.org/abs/1011.4863}{arXiv:1011.4863}.
+
+\bibitem{Ferguson:1999}
+H.~R.~P.~Ferguson, D.~H.~Bailey, and S.~Arno,
+\emph{Analysis of PSLQ, an integer relation finding algorithm},
+Math.\ Comp.\ \textbf{68} (1999) 351--369,
+\href{https://doi.org/10.1090/S0025-5718-99-00995-3}%
+{doi:10.1090/S0025-5718-99-00995-3}.
+
+\bibitem{Duhr:2025twisted}
+C.~Duhr, F.~Porkert, C.~Semper, and S.~F.~Stawinski,
+\emph{Twisted Riemann bilinear relations and Feynman integrals},
+JHEP \textbf{03} (2025) 019,
+\href{https://arxiv.org/abs/2407.17175}{arXiv:2407.17175}.
+
+\bibitem{Duhr:2026symmetries}
+C.~Duhr, S.~Maggio, C.~Semper, and S.~F.~Stawinski,
+\emph{Discrete symmetries of Feynman integrals},
+\href{https://arxiv.org/abs/2604.08332}{arXiv:2604.08332}.
+
+\bibitem{Matthew:2020thesis}
+J.~C.~Matthew,
+\emph{Diagrammatic coaction of two-loop Feynman integrals},
+Ph.D. thesis, University of Edinburgh (2020),
+\href{https://doi.org/10.7488/era/606}{doi:10.7488/era/606}.
 
 \bibitem{Hidding:2021bpa}
 M.~Hidding,

@@ -1,5 +1,7 @@
 # Boundary transport and a diagrammatic coaction for the unequal-mass sunrise family
 
+Current manuscript version: **Draft 1.1 (1 August 2026)**.
+
 This repository contains the paper source and the computations supporting
 eleven uncut and cut boundary conditions, their high-precision transport to
 a common equal-mass point, the resulting sectorwise contour deformation and
