@@ -21,19 +21,132 @@
 77332101649012352284848439097658917683116529423528406355040556866067130115586\
 5669209375`110.}, "FourthBranchD3ResidualMagnitude" -> 0.00189853121408124190\
 85389663798404270462220787647733210164901235228484843909765891768311652942352\
-84063550405568660671301155865669209375`110.|>, 
- "TypographicalInconsistency" -> 
-  <|"Location" -> "Eq. (4.13), last denominator exponent", 
-   "Printed" -> "(p^2)^(-1+2 epsilon)", "CorrectAsInAppendixC8" -> 
-    "(p^2)^(1-2 epsilon)", "NumericalSignal" -> 0.010981512284504853390956725\
-39531433179462439458547537020223251318953348077483752187341028911553185035373\
-6389818094`100.|>, "ThesisConventionCaveat" -> "Thesis eqs. (5.46) omit mod i \
-Pi; on a fixed rim the exact sum has the recorded phase/sine factor. \
-Published eq. (4.20) correctly states the relation modulo i Pi.", 
- "Conclusion" -> "The one-mass maximal-cut spanning relation is correct but \
-special. The polylogarithmic two-mass family already requires a non-maximal \
-two-propagator cut for its tadpole direction, so ellipticity is not the \
-source of the full-space obstruction.", 
+84063550405568660671301155865669209375`110., "PrintedLeadingPeriodMatrix" -> 
+    {{1, -1, -1, -1}, {0, 1, -2, -2}, {0, 0, 3, 2}, {0, 0, 2, 3}}, 
+   "LiteralPrintedDualMatrix" -> {{1, 1, 3/5, 3/5}, {0, 1, 2/5, 2/5}, 
+     {0, 0, 3/5, -2/5}, {0, 0, -2/5, 3/5}}, "CorrectedLeadingPeriodMatrix" -> 
+    {{1, -1, -1, -1}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}}, 
+   "SixPrintedSignCorrections" -> {{0, 0, 0, 0}, {0, 0, 2, 2}, 
+     {0, 0, -2, -2}, {0, 0, -2, -2}}, "ThesisRawContourRotationNumerator" -> 
+    {{-1/2, -1/2, -3}, {1, 1/2, 3}, {1/2, 1, 3}}, 
+   "PrimitiveTopLeadingPeriodMatrix" -> {{2, 2, 0}, {2, 0, 2}, 
+     {-1, -1/3, -1/3}}, "GenericEpsilonCorrectedS2Cuts" -> 
+    {(E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+       (-(AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2]/z1^eps) - 
+        (2*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+           2 - eps, z1, z2])/(1 - eps) + 
+        (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*Gamma[1 + 3*eps])/
+         Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+       ((2*AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2])/z1^eps + 
+        (2*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+           2 - eps, z1, z2])/(1 - eps) - 
+        (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*Gamma[1 + 3*eps])/
+         Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+       (AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2]/z1^eps + 
+        (4*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+           2 - eps, z1, z2])/(1 - eps) - 
+        (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*Gamma[1 + 3*eps])/
+         Gamma[1 + eps]^3))/pSquared^(2*eps)}, 
+   "GenericEpsilonCorrectedS3Cuts" -> 
+    {(E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+       (-(AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2]/z2^eps) - 
+        (2*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+           1 + eps, z1, z2])/(1 - eps) + 
+        (AppellF4Symbol[2*eps, 3*eps, eps, 1 + eps, z1, z2]*Gamma[1 + 3*eps])/
+         Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+       ((2*AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2])/z2^eps + 
+        (2*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+           1 + eps, z1, z2])/(1 - eps) - 
+        (AppellF4Symbol[2*eps, 3*eps, eps, 1 + eps, z1, z2]*Gamma[1 + 3*eps])/
+         Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+       (AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2]/z2^eps + 
+        (4*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+           1 + eps, z1, z2])/(1 - eps) - 
+        (AppellF4Symbol[2*eps, 3*eps, eps, 1 + eps, z1, z2]*Gamma[1 + 3*eps])/
+         Gamma[1 + eps]^3))/pSquared^(2*eps)}, 
+   "GenericEpsilonPrintedMinusCorrected" -> 
+    {(E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        (-(AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2]/z1^eps) - 
+         (2*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+            2 - eps, z1, z2])/(1 - eps) - 
+         (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*
+           Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/pSquared^(2*eps) - 
+      (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        (-(AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2]/z1^eps) - 
+         (2*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+            2 - eps, z1, z2])/(1 - eps) + 
+         (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*
+           Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     -((E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+         ((2*AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2])/z1^eps + 
+          (2*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+             2 - eps, z1, z2])/(1 - eps) - (AppellF4Symbol[2*eps, 3*eps, 
+             1 + eps, eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+        pSquared^(2*eps)) + (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        ((2*AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2])/z1^eps + 
+         (2*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+            2 - eps, z1, z2])/(1 - eps) + 
+         (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*
+           Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     -((E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+         (AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2]/z1^eps + 
+          (4*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+             2 - eps, z1, z2])/(1 - eps) - (AppellF4Symbol[2*eps, 3*eps, 
+             1 + eps, eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+        pSquared^(2*eps)) + (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        (AppellF4Symbol[eps, 2*eps, 1 - eps, eps, z1, z2]/z1^eps + 
+         (4*eps*z2^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 1 + eps, 
+            2 - eps, z1, z2])/(1 - eps) + 
+         (AppellF4Symbol[2*eps, 3*eps, 1 + eps, eps, z1, z2]*
+           Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/pSquared^(2*eps), 
+     (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        (-(AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2]/z2^eps) - 
+         (2*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+            1 + eps, z1, z2])/(1 - eps) - (AppellF4Symbol[2*eps, 3*eps, eps, 
+            1 + eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+       pSquared^(2*eps) - (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        (-(AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2]/z2^eps) - 
+         (2*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+            1 + eps, z1, z2])/(1 - eps) + (AppellF4Symbol[2*eps, 3*eps, eps, 
+            1 + eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+       pSquared^(2*eps), -((E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+         ((2*AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2])/z2^eps + 
+          (2*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+             1 + eps, z1, z2])/(1 - eps) - (AppellF4Symbol[2*eps, 3*eps, eps, 
+             1 + eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+        pSquared^(2*eps)) + (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        ((2*AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2])/z2^eps + 
+         (2*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+            1 + eps, z1, z2])/(1 - eps) + (AppellF4Symbol[2*eps, 3*eps, eps, 
+            1 + eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+       pSquared^(2*eps), -((E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+         (AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2]/z2^eps + 
+          (4*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+             1 + eps, z1, z2])/(1 - eps) - (AppellF4Symbol[2*eps, 3*eps, eps, 
+             1 + eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+        pSquared^(2*eps)) + (E^(2*eps*EulerGamma)*Gamma[1 + 2*eps]*
+        (AppellF4Symbol[eps, 2*eps, eps, 1 - eps, z1, z2]/z2^eps + 
+         (4*eps*z1^(1 - eps)*AppellF4Symbol[1 + eps, 1 + 2*eps, 2 - eps, 
+            1 + eps, z1, z2])/(1 - eps) + (AppellF4Symbol[2*eps, 3*eps, eps, 
+            1 + eps, z1, z2]*Gamma[1 + 3*eps])/Gamma[1 + eps]^3))/
+       pSquared^(2*eps)}, "PublishedCoefficientMatrix" -> 
+    {{1, 1, 1, 1}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}}, 
+   "PublishedDualityResidual" -> {{0, 0, 2, 2}, {0, 0, -2, -2}, {0, 0, 2, 2}, 
+    {0, 0, 2, 2}}, "PublishedDualityResidualRank" -> 1|>, 
+ "ThesisConventionCaveat" -> "Thesis eqs. (5.46) omit mod i Pi; on a fixed \
+rim the exact sum has the recorded phase/sine factor. Published eq. (4.20) \
+correctly states the relation modulo i Pi.", "Conclusion" -> "The one-mass \
+maximal-cut spanning relation is correct but special. The polylogarithmic \
+two-mass family already requires a non-maximal two-propagator cut for its \
+tadpole direction, so ellipticity is not the source of the full-space \
+obstruction.  In addition, six signs in the printed two-mass maximal cuts \
+conflict with the contour rotation used in their derivation.  Correcting \
+those signs restores the published coaction; taking the appendix literally \
+instead gives the alternative rational inverse recorded here.", 
  "Assertions" -> 
   {<|"Name" -> "Euler reflection gives the exact one-mass connection factor", 
     "Passed" -> True|>, <|"Name" -> "both one-mass masters obey the exact \
@@ -56,6 +169,20 @@ component", "Passed" -> True|>,
    <|"Name" -> 
      "the fourth Appell-F4 branch is a genuine non-maximal direction", 
     "Passed" -> True|>, 
+   <|"Name" -> "the printed two-mass cut packet has full leading rank", 
+    "Passed" -> True|>, <|"Name" -> "sectorwise inversion gives the dual \
+contours for the appendix as printed", "Passed" -> True|>, 
+   <|"Name" -> "the appendix signs give a rank-one residual against the \
+published coaction", "Passed" -> True|>, 
+   <|"Name" -> "the literal appendix signs fail already for the two top forms \
+at weight zero", "Passed" -> True|>, 
    <|"Name" -> 
-     "the exponent in eq. (4.13) cannot be the repeated first-cut term", 
-    "Passed" -> True|>}|>
+     "the thesis contour rotation is the inverse primitive leading period", 
+    "Passed" -> True|>, <|"Name" -> "the generic-epsilon primitive rotation \
+derives all six corrected F4 formulas", "Passed" -> True|>, 
+   <|"Name" -> 
+     "the six printed formulas differ exactly in their final F4 terms", 
+    "Passed" -> True|>, 
+   <|"Name" -> 
+     "correcting the six F4 signs restores the published two-mass \
+deformation", "Passed" -> True|>}|>

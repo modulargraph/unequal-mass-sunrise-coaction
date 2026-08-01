@@ -1,6 +1,6 @@
-.PHONY: all paper render verify verify-results verify-symbolic boundary diffexp2 \
-	polylog-comparison reproduce-periods reproduce-monodromies reproduce differential-equation \
-	clean-tex
+.PHONY: all paper render verify verify-results verify-new-claims verify-symbolic \
+	boundary diffexp2 polylog-comparison reproduce-periods reproduce-monodromies \
+	reproduce differential-equation clean-tex
 
 PDF_DIR := output/pdf
 FINAL_PDF := $(PDF_DIR)/unequal_mass_sunrise_coaction.pdf
@@ -27,11 +27,18 @@ render: $(FINAL_PDF)
 	mkdir -p $(RENDER_DIR)
 	pdftoppm -png -r 140 $(FINAL_PDF) $(RENDER_DIR)/page
 
-verify: verify-results verify-symbolic
+verify: verify-results verify-new-claims verify-symbolic
 
 verify-results:
 	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
 	$(WOLFRAM) derivations/verify_saved_results.wls
+
+verify-new-claims:
+	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
+	$(WOLFRAM) derivations/verify_unequal_de.wls
+	$(WOLFRAM) derivations/verify_sectorwise_deformation.wls
+	$(WOLFRAM) derivations/verify_one_loop_deformation.wls
+	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls
 
 diffexp2: $(DIFFEXP2_LIBRARY)
 
@@ -68,6 +75,8 @@ reproduce-periods: diffexp2 boundary
 	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/transport_maximal_four.wls
 	$(WOLFRAM) derivations/reconstruct_period_constants.wls
 	$(WOLFRAM) derivations/verify_period_coaction.wls
+	$(WOLFRAM) derivations/verify_sectorwise_deformation.wls
+	$(WOLFRAM) derivations/verify_one_loop_deformation.wls
 	$(WOLFRAM) derivations/verify_discontinuity_cut_relations.wls
 	$(WOLFRAM) derivations/verify_one_loop_comparison.wls
 	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls

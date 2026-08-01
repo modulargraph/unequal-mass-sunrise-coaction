@@ -22,6 +22,8 @@ artifactPaths = <|
   "CutRelations" -> {"output", "verification", "discontinuity_cut_relations.wl"},
   "OneLoop" -> {"output", "verification", "one_loop_comparison.wl"},
   "OneLoopPrecision" -> {"output", "verification", "one_loop_precision_audit.wl"},
+  "OneLoopDeformation" -> {"output", "verification", "one_loop_deformation.wl"},
+  "SectorwiseDeformation" -> {"output", "verification", "sectorwise_deformation.wl"},
   "PolylogSunset" -> {"output", "verification", "polylog_sunset_comparison.wl"},
   "TransportedQuotient" -> {"output", "verification", "transported_discontinuity_quotient.wl"}
 |>;
@@ -61,6 +63,8 @@ regularBasis = artifacts["RegularBasis"];
 sequentialLoops = artifacts["SequentialLoops"];
 pslq = artifacts["PSLQ"];
 coaction = artifacts["Coaction"];
+sectorwise = artifacts["SectorwiseDeformation"];
+polylogSunset = artifacts["PolylogSunset"];
 
 assert[
   "maximal-four boundary is independently stable beyond 300 digits",
@@ -108,10 +112,10 @@ assert[
     sequentialLoops["SequentialCoefficientPrecision", "MinimumComponentPrecision"] > 100
 ];
 assert[
-  "all PSLQ reconstructions succeeded",
+  "all PSLQ reconstructions succeeded with at least 67 certified digits",
   pslq["ReportedEpsilonOrder"] >= 4 &&
     pslq["PSLQFailures"] === {} &&
-    pslq["MinimumCertifiedDigits"] >= 60 &&
+    pslq["MinimumCertifiedDigits"] >= 67 &&
     pslq["ReconstructionMaxCoefficientError"] < 10^-75
 ];
 assert[
@@ -119,6 +123,23 @@ assert[
   coaction["ReportedEpsilonOrder"] >= 4 &&
     coaction["DualityMaxCoefficientNorm"] < 10^-75 &&
     coaction["ContourRelationMaxCoefficientNorm"] < 10^-75
+];
+assert[
+  "sectorwise artifact is explicitly based on an epsilon^4 source",
+  sectorwise["ReportedEpsilonOrder"] === 4 &&
+    sectorwise["SourceReportedEpsilonOrder"] >= 4
+];
+assert[
+  "sectorwise saturation premises are archived exactly",
+  sectorwise["UnsaturatedSectorMaximalLeadingRank"] === 4 &&
+    Flatten[sectorwise["SaturationNumeratorLeadingResidual"]] ===
+      ConstantArray[0, 21]
+];
+assert[
+  "generic-epsilon two-mass formula audit is archived",
+  Length[polylogSunset[
+    "TwoMass", "GenericEpsilonPrintedMinusCorrected"
+  ]] === 6
 ];
 
 allRecordedAssertionsPass[data_Association] := Module[{records},
@@ -136,8 +157,8 @@ Scan[
       allRecordedAssertionsPass[artifacts[name]]
     ]
   ],
-  {"CutRelations", "OneLoop", "OneLoopPrecision", "PolylogSunset",
-    "TransportedQuotient"}
+  {"CutRelations", "OneLoop", "OneLoopPrecision", "OneLoopDeformation",
+    "SectorwiseDeformation", "PolylogSunset", "TransportedQuotient"}
 ];
 
 Print["PASS archived computational record"];

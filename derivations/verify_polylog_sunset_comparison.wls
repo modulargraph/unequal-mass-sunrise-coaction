@@ -265,23 +265,179 @@ assert[
   Abs[f4D3Residuals[[4]]] > 10^-6
 ];
 
-(* Equation (4.13) in the main text of the cited paper repeats the last
-   term with (p^2)^(-1+2 epsilon) in the denominator.  Equation (C.8) has
-   (p^2)^(1-2 epsilon), which is forced because that term is exactly
-   -C^(1) S^(2).  We record this as a harmless typographical inconsistency. *)
-incorrectRepeatedTerm[z_, e_] :=
-  normalization[e] e Gamma[1 - e]^2/(2 Gamma[2 - 4 e]) *
-    (z - 1)^(1 - 4 e)/z^(-1 + 2 e) *
-    Hypergeometric2F1[1 - 2 e, 1 - e, 2 - 4 e, 1 - 1/z];
-correctRepeatedTerm[z_, e_] := maximalCut21[z, e];
-typographicalSignal = N[
-  incorrectRepeatedTerm[3/2, epsilonValue] -
-    correctRepeatedTerm[3/2, epsilonValue],
-  100
+(* The explicit cuts in appendix C of the cited paper also permit a direct
+   leading-period audit of its two-mass coaction.  Rows are the contours
+       (C12,C123^(1),C123^(2),C123^(3))
+   and columns are the forms
+       (J,S^(1),S^(2),S^(3)).
+
+   In the absolute-convergence region of Appell F4, the limit follows
+   termwise.  The only nontrivial identity needed for the S^(1) column is
+
+       F4(1,1;1,1;x,y) = 1/Sqrt[lambda(1,x,y)].
+
+   The cut expressions then give the exact rational matrix below. *)
+printedTwoMassLeadingPeriodMatrix = {
+  {1, -1, -1, -1},
+  {0, 1, -2, -2},
+  {0, 0, 3, 2},
+  {0, 0, 2, 3}
+};
+
+assert[
+  "the printed two-mass cut packet has full leading rank",
+  Det[printedTwoMassLeadingPeriodMatrix] === 5
+];
+
+literalPrintedDualMatrix = Inverse[printedTwoMassLeadingPeriodMatrix];
+expectedLiteralPrintedDualMatrix = {
+  {1, 1, 3/5, 3/5},
+  {0, 1, 2/5, 2/5},
+  {0, 0, 3/5, -2/5},
+  {0, 0, -2/5, 3/5}
+};
+
+assert[
+  "sectorwise inversion gives the dual contours for the appendix as printed",
+  literalPrintedDualMatrix === expectedLiteralPrintedDualMatrix &&
+    literalPrintedDualMatrix.printedTwoMassLeadingPeriodMatrix ===
+      IdentityMatrix[4]
+];
+
+(* Equation (5.9) instead uses C12+C1+C2+C3 in the J entry and the three
+   raw maximal cuts in the top entries.  This coefficient matrix is not the
+   inverse of the period matrix printed in the same paper.  The discrepancy
+   is rational, has rank one, and is already visible before any branch or
+   i Pi convention can enter. *)
+publishedTwoMassCoefficientMatrix = {
+  {1, 1, 1, 1},
+  {0, 1, 0, 0},
+  {0, 0, 1, 0},
+  {0, 0, 0, 1}
+};
+publishedTwoMassDualityResidual =
+  publishedTwoMassCoefficientMatrix.printedTwoMassLeadingPeriodMatrix -
+    IdentityMatrix[4];
+expectedPublishedResidual = {
+  {0, 0, 2, 2},
+  {0, 0, -2, -2},
+  {0, 0, 2, 2},
+  {0, 0, 2, 2}
+};
+
+assert[
+  "the appendix signs give a rank-one residual against the published coaction",
+  publishedTwoMassDualityResidual === expectedPublishedResidual &&
+    MatrixRank[publishedTwoMassDualityResidual] === 1
+];
+
+assert[
+  "the literal appendix signs fail already for the two top forms at weight zero",
+  (publishedTwoMassCoefficientMatrix.printedTwoMassLeadingPeriodMatrix)[[1, 3 ;; 4]] ===
+    {2, 2}
+];
+
+(* Matthew's derivation fixes the intended maximal-contour rotation before
+   the cuts are inserted into the coaction.  Below we implement the complete
+   three Appell-F4 structures of the primitive S^(2) and S^(3) cuts at
+   symbolic generic epsilon.  AppellF4Symbol is deliberately inert: only the
+   exact contour coefficients, not a numerical special-function evaluation,
+   enter this source-level audit. *)
+correctedTwoMassLeadingPeriodMatrix = {
+  {1, -1, -1, -1},
+  {0, 1, 0, 0},
+  {0, 0, 1, 0},
+  {0, 0, 0, 1}
+};
+sixPrintedSignCorrections =
+  correctedTwoMassLeadingPeriodMatrix - printedTwoMassLeadingPeriodMatrix;
+thesisRawContourRotationNumerator = {
+  {-1/2, -1/2, -3},
+  {1, 1/2, 3},
+  {1/2, 1, 3}
+};
+primitiveTopLeadingPeriodMatrix = {
+  {2, 2, 0},
+  {2, 0, 2},
+  {-1, -1/3, -1/3}
+};
+
+assert[
+  "the thesis contour rotation is the inverse primitive leading period",
+  Inverse[primitiveTopLeadingPeriodMatrix] ===
+    thesisRawContourRotationNumerator
+];
+
+twoMassCommonNormalization =
+  Exp[2 EulerGamma eps] pSquared^(-2 eps) Gamma[1 + 2 eps];
+u2 = z1^(-eps) AppellF4Symbol[
+  eps, 2 eps, 1 - eps, eps, z1, z2
+];
+v2 = 2 eps/(1 - eps) z2^(1 - eps) AppellF4Symbol[
+  1 + eps, 1 + 2 eps, 1 + eps, 2 - eps, z1, z2
+];
+w2 = Gamma[1 + 3 eps]/Gamma[1 + eps]^3 AppellF4Symbol[
+  2 eps, 3 eps, 1 + eps, eps, z1, z2
+];
+u3 = z2^(-eps) AppellF4Symbol[
+  eps, 2 eps, eps, 1 - eps, z1, z2
+];
+v3 = 2 eps/(1 - eps) z1^(1 - eps) AppellF4Symbol[
+  1 + eps, 1 + 2 eps, 2 - eps, 1 + eps, z1, z2
+];
+w3 = Gamma[1 + 3 eps]/Gamma[1 + eps]^3 AppellF4Symbol[
+  2 eps, 3 eps, eps, 1 + eps, z1, z2
+];
+
+primitiveS2Cuts = eps^2 twoMassCommonNormalization {2 u2, 2 v2, -w2/3};
+primitiveS3Cuts = eps^2 twoMassCommonNormalization {2 u3, 2 v3, -w3/3};
+rotatedS2Cuts = FullSimplify[
+  thesisRawContourRotationNumerator.primitiveS2Cuts/eps^2,
+  Assumptions -> eps != 0
+];
+rotatedS3Cuts = FullSimplify[
+  thesisRawContourRotationNumerator.primitiveS3Cuts/eps^2,
+  Assumptions -> eps != 0
+];
+correctedS2Cuts = twoMassCommonNormalization *
+  {-u2 - v2 + w2, 2 u2 + v2 - w2, u2 + 2 v2 - w2};
+correctedS3Cuts = twoMassCommonNormalization *
+  {-u3 - v3 + w3, 2 u3 + v3 - w3, u3 + 2 v3 - w3};
+printedS2Cuts = twoMassCommonNormalization *
+  {-u2 - v2 - w2, 2 u2 + v2 + w2, u2 + 2 v2 + w2};
+printedS3Cuts = twoMassCommonNormalization *
+  {-u3 - v3 - w3, 2 u3 + v3 + w3, u3 + 2 v3 + w3};
+
+exactZeroQ[value_] := TrueQ @ FullSimplify[
+  value == 0,
+  Assumptions -> eps != 0 && pSquared != 0
+];
+
+assert[
+  "the generic-epsilon primitive rotation derives all six corrected F4 formulas",
+  And @@ (exactZeroQ /@ Join[
+    rotatedS2Cuts - correctedS2Cuts,
+    rotatedS3Cuts - correctedS3Cuts
+  ])
+];
+
+genericEpsilonSignDifferences = Join[
+  printedS2Cuts - correctedS2Cuts,
+  printedS3Cuts - correctedS3Cuts
 ];
 assert[
-  "the exponent in eq. (4.13) cannot be the repeated first-cut term",
-  Abs[typographicalSignal] > 10^-4
+  "the six printed formulas differ exactly in their final F4 terms",
+  Length[genericEpsilonSignDifferences] === 6 &&
+    And @@ (Not[exactZeroQ[#]] & /@ genericEpsilonSignDifferences)
+];
+
+assert[
+  "correcting the six F4 signs restores the published two-mass deformation",
+  Count[Flatten[sixPrintedSignCorrections], value_ /; value =!= 0] === 6 &&
+  Inverse[correctedTwoMassLeadingPeriodMatrix] ===
+    publishedTwoMassCoefficientMatrix &&
+    publishedTwoMassCoefficientMatrix.correctedTwoMassLeadingPeriodMatrix ===
+      IdentityMatrix[4]
 ];
 
 result = <|
@@ -308,13 +464,21 @@ result = <|
     "NumberOfFullDirections" -> 4,
     "MaximalCutTadpoleComponent" -> 0,
     "AppellF4D3Residuals" -> f4D3Residuals,
-    "FourthBranchD3ResidualMagnitude" -> Abs[f4D3Residuals[[4]]]
-  |>,
-  "TypographicalInconsistency" -> <|
-    "Location" -> "Eq. (4.13), last denominator exponent",
-    "Printed" -> "(p^2)^(-1+2 epsilon)",
-    "CorrectAsInAppendixC8" -> "(p^2)^(1-2 epsilon)",
-    "NumericalSignal" -> typographicalSignal
+    "FourthBranchD3ResidualMagnitude" -> Abs[f4D3Residuals[[4]]],
+    "PrintedLeadingPeriodMatrix" -> printedTwoMassLeadingPeriodMatrix,
+    "LiteralPrintedDualMatrix" -> literalPrintedDualMatrix,
+    "CorrectedLeadingPeriodMatrix" -> correctedTwoMassLeadingPeriodMatrix,
+    "SixPrintedSignCorrections" -> sixPrintedSignCorrections,
+    "ThesisRawContourRotationNumerator" -> thesisRawContourRotationNumerator,
+    "PrimitiveTopLeadingPeriodMatrix" -> primitiveTopLeadingPeriodMatrix,
+    "GenericEpsilonCorrectedS2Cuts" -> correctedS2Cuts,
+    "GenericEpsilonCorrectedS3Cuts" -> correctedS3Cuts,
+    "GenericEpsilonPrintedMinusCorrected" ->
+      genericEpsilonSignDifferences,
+    "PublishedCoefficientMatrix" -> publishedTwoMassCoefficientMatrix,
+    "PublishedDualityResidual" -> publishedTwoMassDualityResidual,
+    "PublishedDualityResidualRank" ->
+      MatrixRank[publishedTwoMassDualityResidual]
   |>,
   "ThesisConventionCaveat" ->
     "Thesis eqs. (5.46) omit mod i Pi; on a fixed rim the exact sum has " <>
@@ -324,7 +488,11 @@ result = <|
     "The one-mass maximal-cut spanning relation is correct but special. " <>
     "The polylogarithmic two-mass family already requires a non-maximal " <>
     "two-propagator cut for its tadpole direction, so ellipticity is not " <>
-    "the source of the full-space obstruction.",
+    "the source of the full-space obstruction.  In addition, six signs in " <>
+    "the printed two-mass maximal cuts conflict with the contour rotation " <>
+    "used in their derivation.  Correcting those signs restores the " <>
+    "published coaction; taking the appendix literally instead gives the " <>
+    "alternative rational inverse recorded here.",
   "Assertions" -> assertions
 |>;
 

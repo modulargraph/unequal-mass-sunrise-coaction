@@ -1,9 +1,9 @@
-# Boundary transport and a diagrammatic coaction for the unequal-mass sunrise family
+# Sectorwise deformation of cut contours and the unequal-mass sunrise coaction
 
 This repository contains the paper source and the computations supporting its
-boundary conditions, high-precision transports, period reconstruction,
-diagrammatic coaction, and cut/discontinuity relations through
-\(\epsilon^4\).
+boundary conditions, sectorwise contour deformation, high-precision
+transports, period reconstruction, induced coaction, and cut/discontinuity
+relations through \(\epsilon^4\).
 
 The computational record is self-contained. The Wolfram Language files in
 [`derivations/`](derivations/) are the publication-facing implementations of
@@ -79,7 +79,10 @@ when needed. On Apple Silicon the Makefile uses the installation selected by
 # Fast symbolic and branch-convention checks
 make verify-symbolic
 
-# Independent polylogarithmic one-/two-mass sunset control calculation
+# Exact sectorwise inversion, covariance, and one-loop reduction
+make verify-new-claims
+
+# Independent polylogarithmic sunset control and printed-sign audit
 make polylog-comparison
 
 # Boundaries, period matrix, PSLQ, coaction, and cut identities

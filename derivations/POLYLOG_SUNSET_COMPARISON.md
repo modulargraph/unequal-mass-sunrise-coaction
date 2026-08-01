@@ -165,6 +165,119 @@ branches and does not annihilate the fourth.  Thus the fourth branch is the
 non-maximal, subtopology direction.  This is a numerical check of an exact
 sector statement, not a PSLQ inference.
 
+## Two-mass dual contours and six printed signs
+
+The explicit formulas in Appendix C of the 2021 paper admit a sharper exact
+check.  Order contours as
+
+\[
+ (C_{12},C_{123}^{(1)},C_{123}^{(2)},C_{123}^{(3)})
+\]
+
+and forms as $(J,S^{(1)},S^{(2)},S^{(3)})$.  Taken literally, the appendix
+gives at $\epsilon=0$
+
+\[
+P_0^{\rm print}=
+\begin{pmatrix}
+1&-1&-1&-1\\
+0&1&-2&-2\\
+0&0&3&2\\
+0&0&2&3
+\end{pmatrix}.
+\]
+
+The first top-sector column uses
+$F_4(1,1;1,1;z_1,z_2)=\lambda(1,z_1,z_2)^{-1/2}$; the other entries follow
+termwise in the absolute-convergence domain.  Hence this result is exact and
+does not depend on numerical precision or branch conventions.  Its inverse
+is
+
+\[
+(P_0^{\rm print})^{-1}=
+\begin{pmatrix}
+1&1&\frac35&\frac35\\
+0&1&\frac25&\frac25\\
+0&0&\frac35&-\frac25\\
+0&0&-\frac25&\frac35
+\end{pmatrix}.
+\]
+
+This is not the coefficient matrix in eq. (5.9).  Read against the appendix
+as printed, that equation has a rational rank-one duality residual, already
+at weight zero.
+
+The earlier thesis makes the intended basis unambiguous.  Its eq. (5.72)
+rotates the primitive maximal contours according to
+
+\[
+\begin{pmatrix}\Gamma_{123}^{(1)}\\
+                \Gamma_{123}^{(2)}\\
+                \Gamma_{123}^{(3)}\end{pmatrix}
+=\frac1{\epsilon^2}
+\begin{pmatrix}
+-\frac12&-\frac12&-3\\
+1&\frac12&3\\
+\frac12&1&3
+\end{pmatrix}
+\begin{pmatrix}\Gamma_{123}^{\prime(1)}\\
+                \Gamma_{123}^{\prime(2)}\\
+                \Gamma_{123}^{\prime(3)}\end{pmatrix}.
+\]
+
+Applying this matrix to the raw formulas forces the last
+$F_4(2\epsilon,3\epsilon;\ldots)$ term to have a minus sign in each maximal
+cut of $S^{(2)}$ and $S^{(3)}$.  The paper instead prints a plus sign in
+Eqs. (C.17)--(C.19) and (C.21)--(C.23).  In shorthand, its printed
+$S^{(2)}$ combinations are
+
+\[
+-A-B-C,\qquad 2A+B+C,\qquad A+2B+C,
+\]
+
+where the contour rotation requires
+
+\[
+-A-B+C,\qquad 2A+B-C,\qquad A+2B-C.
+\]
+
+The $S^{(3)}$ cuts have the same correction after
+$z_1\leftrightarrow z_2$.
+
+The verifier performs this multiplication before taking any
+$\epsilon$-limit.  It encodes the three full Appell-$F_4$ structures,
+including their powers, Gamma prefactors, and common normalization, for both
+$S^{(2)}$ and $S^{(3)}$.  With the special functions held symbolically, it
+checks at generic nonzero $\epsilon$ that the primitive rotation produces
+the six corrected formulas and that every printed-minus-corrected difference
+is precisely the final $F_4$ contribution.
+
+At leading order the correction gives
+
+\[
+P_0^{\rm corr}=
+\begin{pmatrix}
+1&-1&-1&-1\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix},
+\qquad
+(P_0^{\rm corr})^{-1}=
+\begin{pmatrix}
+1&1&1&1\\
+0&1&0&0\\
+0&0&1&0\\
+0&0&0&1
+\end{pmatrix}.
+\]
+
+This is exactly eq. (5.9): the double-tadpole dual is
+$C_{12}+C_{123}^{(1)}+C_{123}^{(2)}+C_{123}^{(3)}$, and the three corrected
+maximal contours are dual to the three top forms.  The coaction is therefore
+consistent for the intended rotated contour basis; the six appendix signs
+are the error.
+
 ## Diagnosis
 
 There is no conflict between the polylogarithmic result and the unequal-mass
@@ -183,13 +296,9 @@ Ellipticity changes the functions and the top-sector period geometry.  It is
 not what causes the maximal-cut spanning relation to fail.  The decisive fact
 is whether pinched subtopologies survive.
 
-## Typographical issue in the source
+## Version note
 
-The conceptual relations withstand the checks.  There is, however, one
-harmless transcription error in the published paper.  In the last term of
-eq. (4.13), the denominator is printed as
-$(p^2)^{-1+2\epsilon}$.  That term is supposed to repeat
-$-C_{123}^{(1)}S^{(2)}$, so the denominator must be
-$(p^2)^{1-2\epsilon}$, as it is in eq. (C.8).  The executable check records
-the nonzero discrepancy produced by the printed exponent.  It does not affect
-the coaction or the cut-space conclusions.
+The arXiv v1 preprint also had an unrelated denominator typo in its one-mass
+eq. (4.13).  The final JHEP version corrected that exponent to agree with
+eq. (C.8).  The six two-mass signs above remain unchanged in the final
+version, and no erratum was found.

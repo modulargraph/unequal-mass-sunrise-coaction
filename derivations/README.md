@@ -26,15 +26,23 @@ single stage.
   weight-graded constant bases.
 - `verify_period_coaction.wls` checks the dual cycles and all four contour
   relations through \(\epsilon^4\).
+- `verify_sectorwise_deformation.wls` proves the \(3+4\) Schur inverse,
+  constructs the \(\epsilon\)-saturated sector-maximal frame, and checks
+  covariance and null-representative invariance through \(\epsilon^4\).
+- `verify_one_loop_deformation.wls` specializes the cited one-loop leading
+  pairing to Boolean sector lattices and verifies algebraically that weighted
+  inversion gives the \(0,1/2\) contour rule; it does not rederive the
+  one-loop residue pairing.
 - `verify_discontinuity_cut_relations.wls` applies the exact Cutkosky and
   mass-phase normalizations and checks the full \(i\pi\mathcal A\) quotient.
 - `verify_one_loop_comparison.wls` tests which one-loop cut relations persist
   in the sunrise family.
 - `verify_polylog_sunset_comparison.wls` independently checks the one- and
   two-mass polylogarithmic sunset examples, including the exact Gauss
-  connection factor, the physical discontinuity, and the missing fourth
-  Appell-\(F_4\) direction.  See `POLYLOG_SUNSET_COMPARISON.md` for the
-  derivation.
+  connection factor, the physical discontinuity, the missing fourth
+  Appell-\(F_4\) direction, and the generic-\(\epsilon\) contour rotation that
+  diagnoses the common sign inconsistency in six printed formulas.  See
+  `POLYLOG_SUNSET_COMPARISON.md` for the derivation.
 
 ## Direct monodromy transports
 

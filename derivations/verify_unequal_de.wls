@@ -43,6 +43,18 @@ a3 = matrices[m3sq];
 assert["four differential matrices are 7x7",
   And @@ (Dimensions[#] === {7, 7} & /@ {aP, a1, a2, a3})];
 
+(* The first three masters are the three irreducible double-tadpole
+   sectors, while the last four belong to the sunrise top sector.  The
+   lower sectors are closed under differentiation, so the connection is
+   block lower triangular in this ordering. *)
+assert[
+  "all four connections preserve the 3+4 sector filtration",
+  And @@ (
+    Together[#1[[1 ;; 3, 4 ;; 7]]] === ConstantArray[0, {3, 4}] & /@
+      {aP, a1, a2, a3}
+  )
+];
+
 (* Homogeneity under simultaneous scaling of all squared invariants. *)
 scalingWeights = d - Total[Take[#, 3]] & /@ expectedBasis;
 scalingMatrix = Map[Together,
