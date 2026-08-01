@@ -27,10 +27,13 @@
    "Printed" -> "(p^2)^(-1+2 epsilon)", "CorrectAsInAppendixC8" -> 
     "(p^2)^(1-2 epsilon)", "NumericalSignal" -> 0.010981512284504853390956725\
 39531433179462439458547537020223251318953348077483752187341028911553185035373\
-6389818094`100.|>, "Conclusion" -> "The one-mass maximal-cut spanning \
-relation is correct but special. The polylogarithmic two-mass family already \
-requires a non-maximal two-propagator cut for its tadpole direction, so \
-ellipticity is not the source of the full-space obstruction.", 
+6389818094`100.|>, "ThesisConventionCaveat" -> "Thesis eqs. (5.46) omit mod i \
+Pi; on a fixed rim the exact sum has the recorded phase/sine factor. \
+Published eq. (4.20) correctly states the relation modulo i Pi.", 
+ "Conclusion" -> "The one-mass maximal-cut spanning relation is correct but \
+special. The polylogarithmic two-mass family already requires a non-maximal \
+two-propagator cut for its tadpole direction, so ellipticity is not the \
+source of the full-space obstruction.", 
  "Assertions" -> 
   {<|"Name" -> "Euler reflection gives the exact one-mass connection factor", 
     "Passed" -> True|>, <|"Name" -> "both one-mass masters obey the exact \

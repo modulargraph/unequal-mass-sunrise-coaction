@@ -316,6 +316,10 @@ result = <|
     "CorrectAsInAppendixC8" -> "(p^2)^(1-2 epsilon)",
     "NumericalSignal" -> typographicalSignal
   |>,
+  "ThesisConventionCaveat" ->
+    "Thesis eqs. (5.46) omit mod i Pi; on a fixed rim the exact sum has " <>
+    "the recorded phase/sine factor. Published eq. (4.20) correctly states " <>
+    "the relation modulo i Pi.",
   "Conclusion" ->
     "The one-mass maximal-cut spanning relation is correct but special. " <>
     "The polylogarithmic two-mass family already requires a non-maximal " <>
