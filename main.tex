@@ -27,8 +27,8 @@
 \newtheorem{proposition}{Proposition}[section]
 \newtheorem{corollary}[proposition]{Corollary}
 
-\title{\bfseries Sectorwise deformation of cut contours\\
-and the unequal-mass sunrise coaction}
+\title{\bfseries Boundary transport and a diagrammatic coaction\\
+for the unequal-mass sunrise family}
 \author{Martijn Hidding}
 \date{}
 
@@ -37,71 +37,76 @@ and the unequal-mass sunrise coaction}
 \maketitle
 
 \begin{abstract}
-We formulate contour deformation beyond one loop by inverting the
-sector-triangular pairing between master integrands and sector-maximal cuts.
-Block back-substitution gives the dual periods, and the familiar one-loop
-coefficients \(0,1/2\) follow as a special case.  For the unequal-mass
-sunrise we derive and transport eleven uncut and cut boundaries.  A selected
-\(7\times7\) submatrix has an exact \(3+4\) Schur inverse, while three
-\(\eps\)-saturated double cuts complete the four top-sector maximal cuts.
-Thus maximal cuts fail to span the full family because three proper-sector
-masters survive, not because the top sector is elliptic.  Assuming the
-standard boundary-period coaction, canonical transport then induces the
-sunrise coaction.  The accompanying period identities and physical
-discontinuities are checked through \(\eps^4\).
+We derive boundary conditions for the uncut two-loop unequal-mass sunrise,
+all one- and two-propagator cuts, and four independent maximal contours, and
+transport these eleven solutions from their natural singular boundaries to
+a common equal-mass tangential point.  The resulting \(7\times11\) period
+matrix has rank seven and yields a complete basis of four leading relations
+together with seven leading contour combinations dual to the master
+integrands.  Assuming the standard boundary-period coaction,
+the canonical differential equation transports this pairing to an induced
+diagrammatic coaction; the transported relations and cut-discontinuity
+identities are verified through \(\eps^4\).  Inverting the sector-triangular
+pairing gives a matrix-valued contour deformation whose one-loop
+specialization, with compactified-residue weights, is the familiar
+\(0,1/2\) rule.  For the sunrise its blocks are family dependent, and the
+sector-maximal double-cut frame requires an \(\eps\)-adic saturation.  After
+projection to the top sector, maximal periods reproduce the one-line periods
+at leading order, but none of the three fixed leading decompositions survives
+at \(\eps^1\), even modulo the full \(\ii\pi\mathcal A\) ideal.  This is the
+precise departure from the fixed homology relations available at one loop.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:introduction}
 
-The diagrammatic coaction organizes a Feynman integral and its cuts into a
-tensor structure compatible with differential equations and discontinuities
-\cite{Abreu:2017ptx,Abreu:2017enx,Abreu:2017jhep}.  At one loop a cut labelled
-by a propagator subset is corrected by selected cuts with one additional
-propagator.  The coefficient is universally \(1/2\) or zero according to the
-parity of the subset.  The natural question beyond one loop is not whether
-those numbers remain universal, but which mechanism replaces them when a
-sector contains several master integrands.
+The diagrammatic coaction organizes a Feynman integral together with cuts of
+the same graph into a tensor structure compatible with differential
+equations and discontinuities
+\cite{Abreu:2017ptx,Abreu:2017enx,Abreu:2017jhep}.  At one loop,
+compactified residue geometry supplies both explicit homology relations and
+fixed scalar corrections that make cut contours dual to pinched integrands.
+These corrections are the familiar \(0,1/2\) deformation rule.  Beyond one
+loop, sectors may contain several master integrands and the relevant
+pairings become matrix valued.  The useful cuts are also defined near
+different singular points, so they cannot be compared directly.
 
-The relevant structure is the sector filtration.  A maximal cut of one
-sector can pair with that sector and its supersectors, but not with a proper
-subsector.  Sector-ordered period matrices with invertible maximal-cut
-diagonal blocks were constructed in
-Ref.~\cite{Duhr:2025twisted}, including for the unequal-mass sunrise.  We make
-their contour deformation explicit: the dual packet is obtained by block
-back-substitution, equivalently by a noncommutative weighted M\"obius inverse
-on the sector poset.  This separates the topological incidence pattern from
-the family-dependent matrix weights.  It also gives short proofs of basis
-covariance, invariance under pairing-null representatives, and the
-obstruction to spanning surviving lower sectors with top-sector maximal cuts
-alone.
-
-The unequal-mass sunrise is a useful non-polylogarithmic test.  It has seven
+The unequal-mass sunrise is an unusually clean elliptic test.  It has seven
 master integrals, admits an \(\eps\)-form in coordinates on
 \(\overline{\mathcal M}_{1,3}\), and reduces to a three-master system on the
-equal-mass locus \cite{Bogner:2019lfa}.  We derive boundary conditions for
-the uncut integral, all one- and two-line cuts, and four independent maximal
-contours.  Transport to one common tangential base point gives an
-overcomplete \(7\times11\) period matrix.  A finite \(3+4\) submatrix has an
-exact Schur inverse, while a more sector-adapted packet of three double cuts
-and four triple cuts becomes nonsingular after an explicit
-\(\eps\)-adic saturation.  This explains the explicit contour coefficients
-obtained below rather than merely solving for them.
+equal-mass locus \cite{Bogner:2019lfa}.  We use this degeneration as a common
+boundary problem: a sufficiently large collection of uncut and cut solutions
+is transported to one tangential point, where linear algebra exposes the
+independent cycles.  Graph-maximal cuts of course vanish on proper-sector
+integrands, so they are not expected to span the full family.  We instead ask
+whether, after sector-maximal cuts from every surviving sector have been
+included, their pairing admits the fixed contour deformations and homology
+relations familiar at one loop.
 
-The construction also sharpens the comparison with polylogarithmic sunsets.
-The one-mass family has no surviving lower sector and its maximal cuts span
-the full solution space.  The two-mass family does have a double-tadpole
-sector.  Re-evaluating the cuts printed in Ref.~\cite{Abreu:2021coaction}, we
-find that the appendix formulas as printed have a rational rank-one duality
-residual.  The contour rotation given in the earlier derivation fixes the
-source: a common sign inconsistency affects the final
-Appell-\(F_4\) term in six maximal cuts.  With those signs corrected, the
-leading top-sector block is the identity and the published lower-sector
-deformation follows.  Thus the mechanism is
-already visible without ellipticity.
+We derive boundary conditions for the uncut integral, the three one-line
+cuts, the three two-line cuts, and four independent maximal contours.  Three
+features require separate treatment.  Contour orientations and
+Wick-rotation phases must be compatible; one useful maximal contour
+degenerates in the equal-mass limit; and the fourth maximal contour ends at
+infinity, where a dotted representative requires endpoint subtraction and
+analytic continuation.  Parametric and Baikov representations fix these
+data before numerical transport.
 
-For the sunrise, the resulting leading dual period representatives select an
-induced coaction on the transported periods,
+Transporting the eleven columns to the same equal-mass tangential point
+gives an overcomplete \(7\times11\) period matrix of rank seven.  Its
+nullspace gives all four leading relations among the selected columns, and
+seven explicit combinations give a leading dual frame.  The structure of
+this matrix has a general sectorwise interpretation.  Ordering forms and
+cuts by sector makes their leading pairing block triangular; block
+back-substitution, or a matrix-weighted M\"obius inverse on the sector
+poset, yields the dual packet.  Sector-ordered square matrices were
+constructed in Ref.~\cite{Duhr:2025twisted}; here we extract the explicit
+deformation rule and apply it to transported sunrise periods.  A convenient
+finite frame has a \(3+4\) Schur inverse, while the natural sector-maximal
+frame requires an explicit \(\eps\)-adic saturation of three double cuts.
+
+The resulting leading dual representatives select an induced coaction on
+the transported periods,
 \begin{equation}
  \Delta\!\left(\int_{\gamma}\omega_i\right)
  =
@@ -112,11 +117,15 @@ induced coaction on the transported periods,
  \label{eq:diagrammatic-coaction-intro}
 \end{equation}
 where \(\{\omega_i\}\) is the canonical integrand basis and
-\(\{\Gamma_i\}\) is the leading dual representative packet constructed below.
-This statement is conditional on the standard coaction of the boundary
-periods; the canonical differential equation then transports it.  We also
-identify the mass and momentum discontinuities with cut columns and verify
-the cut, quotient, and monodromy identities through \(\eps^4\).
+\(\{\Gamma_i\}\) is the leading dual representative packet constructed
+below.  This statement is conditional on the standard coaction of the
+boundary periods; the canonical differential equation then transports it.
+We also identify mass and momentum discontinuities with cut columns and
+verify the period, cut, quotient, and monodromy identities through
+\(\eps^4\).  One- and two-mass polylogarithmic sunsets provide controls:
+they separate relations tied to one-loop homology from general Cutkosky and
+first-entry structure, and reveal a common sign inconsistency in six printed
+two-mass maximal-cut formulas.
 
 \section{Integral family and conventions}
 \label{sec:conventions}
@@ -281,6 +290,12 @@ claim about a separate motivic construction is required.
 \section{Sectorwise deformation of cut contours}
 \label{sec:sectorwise-deformation}
 
+Before deriving the sunrise boundaries, we state the structural
+interpretation that will organize their transported period matrix.  We call
+a cut \emph{graph-maximal} when it cuts every propagator of the full graph,
+and \emph{sector-maximal} when it is maximal within one surviving sector.
+The construction below uses a sector-complete packet of the latter.
+
 Let \(\mathsf S\) be the finite poset of irreducible sectors, ordered by
 propagator inclusion: \(s\preceq t\) when \(s\) is a subsector of \(t\).
 For every sector choose \(m_s\) master forms \(\boldsymbol\omega_s\) and a
@@ -302,7 +317,7 @@ After a linear extension of the sector order, \(Q\) is block lower
 triangular.  The existence of a square full-rank period matrix of this form,
 with sector-maximal cuts on the diagonal, is the construction of
 Ref.~\cite{Duhr:2025twisted}.  We now extract the associated deformation
-formula and its obstruction statement.
+formula and its support properties.
 
 \begin{proposition}[Sectorwise contour deformation]
 \label{prop:sectorwise-deformation}
@@ -312,10 +327,7 @@ packet has a unique inverse coefficient matrix, constructed by the recursion
 \eqref{eq:weighted-mobius}.  It transforms covariantly as in
 \eqref{eq:sector-covariance}.  For an overcomplete packet, right-inverse
 representatives are unique only modulo pairing-null combinations, which give
-the same pairings against the selected forms.  Top-sector maximal cuts cannot
-complete any surviving proper-sector directions; when the top diagonal
-block is invertible, their deficiency is exactly the number of such
-directions.
+the same pairings against the selected forms.
 \end{proposition}
 
 \paragraph{Derivation.}
@@ -397,7 +409,7 @@ The familiar \(0,1/2\) formula is therefore the length-one collapse of
 \eqref{eq:weighted-mobius}.  The value \(1/2\) itself remains geometric input
 from the one-loop compactification; it is not fixed by the sector poset.
 
-\paragraph{Covariance, null representatives, and the maximal obstruction.}
+\paragraph{Covariance, null representatives, and sector support.}
 For form and contour changes \(\boldsymbol\omega'=T\boldsymbol\omega\) and
 \(\boldsymbol\eta'=\boldsymbol\eta U\),
 \begin{equation}
@@ -422,7 +434,9 @@ They therefore cannot span the full dual space whenever proper-sector
 masters survive.  If their diagonal top block is invertible, the deficiency
 is exactly the dimension of the lower-sector space.  This statement belongs
 to the associated graded of the sector filtration and is invariant under
-sector-triangular basis changes.
+sector-triangular basis changes.  It is an immediate support corollary, not
+the substantive distinction from one-loop contour deformation studied
+below.
 
 \paragraph{An \(\eps\)-adic qualification.}
 A finite normalization can hide a sector direction at \(\eps=0\).  If a
@@ -905,6 +919,13 @@ convergence strip at \(\eps=-3/5\) agrees with
 
 \section{Transport to the equal-mass boundary}
 \label{sec:transport}
+
+The boundary formulas above live at different singular loci and on sheets
+fixed by their individual contour prescriptions.  They become comparable
+only after continuation to a common endpoint.  Transporting the entire
+eleven-column packet to one tangential point is therefore the central step
+that turns the boundary calculation into a single period problem, rather
+than merely a numerical convenience.
 
 We transport with the recurrence-based series algorithm implemented in
 DiffExp2 \cite{Hidding:2021bpa}.  The exact unequal-mass connection is used
@@ -1430,6 +1451,7 @@ explicitly why extrapolating the leading \(e_7\) direction would be
 incorrect.  This result is not needed to construct the dual basis or the
 coaction.
 
+\enlargethispage{2\baselineskip}
 Finally, discontinuities act on the first tensor factor of the coaction,
 \begin{equation}
  \Delta\!\left(\widehat\Disc_z F\right)
@@ -1446,6 +1468,12 @@ operations directly with columns of the transported period matrix.
 
 \subsection{Comparison with the one-loop cut algebra}
 \label{sec:one-loop-comparison}
+
+The comparison in this subsection is not whether graph-maximal cuts can
+detect proper sectors: by support they cannot whenever such sectors survive,
+at any loop order.  The sharper question is whether a sector-complete packet
+admits fixed, universal contour corrections and homology relations like
+those supplied by compactified one-loop residue geometry.
 
 At one loop, let \(\mathcal C_CJ_G\) denote the cut of the propagators in
 the subset \(C\subseteq E_G\).  In addition to the deformation derived in
@@ -1617,14 +1645,14 @@ contour rotation and sign correction are exact in \(\eps\).  The all-order Appel
 conjectural status stated in Ref.~\cite{Abreu:2021coaction}; its local
 multiple-polylogarithm expansion was checked there through weight four.
 
-Every maximal-cut column has zero \(J\) component, so those three columns
-span only the top-sector subsystem.  Equivalently, the scalar Appell-
+Every graph-maximal-cut column has zero \(J\) component, so those three
+columns span only the top-sector subsystem.  Equivalently, the scalar Appell-
 \(F_4\) system has four local branches, while the extra differential equation
 obeyed by maximal cuts annihilates only the first three.  The fourth branch is
 the non-maximal, double-tadpole direction supplied by \(\mathcal C_{12}\).
-Consequently the full-space obstruction already occurs in a
-polylogarithmic family: ellipticity changes the top-sector periods, but it is
-not what prevents maximal cuts from spanning surviving subtopologies.
+This is the expected sector-support statement in a polylogarithmic family;
+ellipticity changes the top-sector periods, but not that elementary support
+property.
 
 The same sector-support argument applies to the complete three-mass family.
 Let \(\rho_{\rm sub}\) project a period column onto the first three,
@@ -1644,9 +1672,10 @@ space.  This obstruction is invariant under sector-preserving, or
 sector-triangular, changes of master basis: a maximal cut cannot acquire a
 missing subtopology component.
 
-After projection onto the four top-sector rows, the maximal-cut block is
-invertible, so a decomposition of every projected one-line column is
-automatic at each fixed order.  For example, at leading order,
+The more informative test begins after projection onto the four top-sector
+rows.  There the graph-maximal-cut block is invertible, so a decomposition
+of every projected one-line column is automatic at each fixed order.  For
+example, at leading order,
 \begin{equation}
  \rho_{\rm top}P_{X00}^{(0)}
 =\rho_{\rm top}\left(
@@ -1827,30 +1856,45 @@ scripts, together with their transport and source parameters.
 \section{Conclusions}
 \label{sec:conclusions}
 
-The practical answer to the contour-choice problem is to order integrands
-and cuts by sector and invert their triangular pairing.  Block
-back-substitution removes higher-sector overlaps before normalizing each
-sector.  At one loop the strict incidence matrix squares to zero and this
-becomes the familiar \(0,1/2\) rule.  At higher loops the same mechanism
-remains, with matrix weights supplied by the periods.
+Our aim was to place the relevant sunrise cuts in one period space and use
+their pairings to choose the right-hand entries of a diagrammatic coaction.
+We derived the uncut boundary, all three one-line and three two-line
+boundaries, and four independent maximal boundaries.  Their compatible
+phases and orientations, the degeneration at equal masses, and the contour
+ending at infinity were fixed before transport.  Continuing all eleven
+columns to one equal-mass tangential point produced a rank-seven
+\(7\times11\) period matrix.  It gives the four complete leading relations
+and seven dual period representatives.  The associated mass and physical
+momentum discontinuities were checked through \(\eps^4\).
 
-For the unequal-mass sunrise, four triple cuts span the four-dimensional top
-sector but cannot detect the three proper-sector masters.  Three lower-sector
-cuts are therefore necessary.  After an explicit \(\eps\)-saturation, the
-natural double cuts and four triple cuts give a nonsingular \(3+4\) frame;
-the finite one-line frame gives the same associated-graded dual periods.  We
-derived and transported eleven boundary columns, found the four complete
-leading period relations, and checked the mass and physical momentum
-discontinuities through \(\eps^4\).
+The common period matrix also explains how the contours must be corrected.
+A finite frame of three one-line and four maximal cuts has an explicit
+\(3+4\) block inverse.  The more natural sector-maximal frame uses three
+double cuts and four maximal cuts, and becomes complete after an explicit
+\(\eps\)-adic saturation.  More generally, ordering forms and cuts by sector
+makes their pairing triangular, so block back-substitution constructs the
+dual representatives.  At one loop this matrix rule collapses to the
+familiar scalar \(0,1/2\) deformation.
 
-The one- and two-mass controls show that the lower-sector obstruction is not
-caused by ellipticity.  In the two-mass case, applying the original contour
-rotation at generic \(\eps\) reveals a common sign inconsistency in six
-printed Appell-\(F_4\) formulas; correcting it restores the intended leading
-duality and published deformation.  Assuming the boundary-period coaction,
-the canonical differential equation transports the sunrise coaction.  The
-order-by-order inverse verifies the transported period identities, but we
-have not proved that it comes from one all-order family of geometric cycles.
+The sharper comparison with one loop arises after projection onto the top
+sector, where maximal periods do span the leading one-line periods and the
+support obstruction has been removed.  Nevertheless, each of the three
+fixed leading decompositions fails at \(\eps^1\), even modulo the full
+\(\ii\pi\mathcal A\) ideal.  Allowing \(\eps\)-dependent coefficients
+determined from the periods restores the identities order by order, but this
+algebraic construction is not a fixed homology relation.  Boundary transport
+therefore supplies the sector-complete period data from which the deformation
+weights must be determined, rather than imported from the one-loop scalar
+formula.
+
+The one- and two-mass polylogarithmic controls confirm this interpretation.
+In particular, a direct generic-\(\eps\) contour rotation exposes a
+common sign inconsistency in six printed Appell-\(F_4\) formulas; correcting
+it restores the intended two-mass duality and deformation.  Assuming the
+standard boundary-period coaction, the canonical differential equation
+then transports the induced sunrise coaction.  The higher-order inverses are
+strong period-level checks, although we do not claim that they define one
+all-order family of geometric cycles.
 
 \begin{thebibliography}{9}
 \small

@@ -1,9 +1,9 @@
-# Sectorwise deformation of cut contours and the unequal-mass sunrise coaction
+# Boundary transport and a diagrammatic coaction for the unequal-mass sunrise family
 
-This repository contains the paper source and the computations supporting its
-boundary conditions, sectorwise contour deformation, high-precision
-transports, period reconstruction, induced coaction, and cut/discontinuity
-relations through \(\epsilon^4\).
+This repository contains the paper source and the computations supporting
+eleven uncut and cut boundary conditions, their high-precision transport to
+a common equal-mass point, the resulting sectorwise contour deformation and
+induced coaction, and cut/discontinuity relations through \(\epsilon^4\).
 
 The computational record is self-contained. The Wolfram Language files in
 [`derivations/`](derivations/) are the publication-facing implementations of
