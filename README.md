@@ -6,8 +6,8 @@ a common equal-mass point, the resulting sectorwise contour deformation and
 induced coaction, and cut/discontinuity relations through \(\epsilon^4\).
 
 The computational record is self-contained. The Wolfram Language files in
-[`derivations/`](derivations/) are the publication-facing implementations of
-the calculation.
+[`derivations/`](derivations/) provide reproducible implementations of the
+calculation.
 
 ## Contents
 
@@ -32,7 +32,7 @@ the calculation.
 Clone with the submodule and verify the committed results:
 
 ```sh
-git clone --recurse-submodules YOUR_REPOSITORY_URL
+git clone --recurse-submodules https://github.com/modulargraph/unequal-mass-sunrise-coaction.git
 cd unequal-mass-sunrise-coaction
 make verify-results
 make paper

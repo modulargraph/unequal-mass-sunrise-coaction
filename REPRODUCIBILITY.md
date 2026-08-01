@@ -73,8 +73,8 @@ The exact differential system is already committed. Consequently, a normal
 rerun starts with the boundary stage. Regenerating the differential equation
 requires FIRE 7 and is an optional, separate target.
 
-The new structural claims can be checked without DiffExp2 or a numerical
-transport:
+The structural claims developed in the paper can be checked without DiffExp2
+or a numerical transport:
 
 ```sh
 make verify-new-claims
