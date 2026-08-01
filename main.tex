@@ -1,0 +1,1484 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array,tabularx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\allowdisplaybreaks
+\setcounter{MaxMatrixCols}{12}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{0pt}
+
+\newcommand{\eps}{\epsilon}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\cN}{N_{\eps}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Li}{\operatorname{Li}}
+\newcommand{\order}{\mathcal{O}}
+\newcommand{\gtilde}{\widetilde{\gamma}}
+
+\title{\bfseries Boundary transport and a diagrammatic coaction\\
+for the unequal-mass sunrise family}
+\author{Martijn Hidding}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We derive and transport boundary conditions for the two-loop unequal-mass
+sunrise family.  Parametric and Baikov representations give the uncut
+integral, its one- and two-propagator cuts, and four independent maximal
+contours; the contour ending at infinity is defined by an explicit endpoint
+subtraction.  Transport to a common equal-mass boundary yields a
+\(7\times11\) period matrix of rank seven.  Its nullspace gives the four
+leading relations among these columns, while seven explicit contour
+combinations are dual to the canonical master integrands.  Assuming the
+standard coaction on the
+boundary periods, the canonical differential equation transports this
+pairing to an induced diagrammatic coaction.  With a fixed clockwise
+convention, single-mass discontinuities equal the corresponding one-line
+cuts and the physical momentum discontinuity is \(-4\) times the normalized
+three-particle cut.  Comparison with the one-loop cut algebra shows that
+Cutkosky and first-entry relations persist, whereas the universal one-loop
+single--double-cut identity has no literal full-family analogue.  The
+transported relations and discontinuity identities are verified through
+order \(\eps^4\).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+The diagrammatic coaction organizes a Feynman integral together with cuts of
+the same graph into a tensor structure compatible with differential
+equations and discontinuities
+\cite{Abreu:2017ptx,Abreu:2017enx,Abreu:2017jhep}.  At one loop this
+construction is controlled by multiple polylogarithms and by explicit
+homology relations among cut contours.  These relations determine both the
+independent cuts and the deformation terms needed to make the cut contours
+dual to pinched integrands.  Beyond one loop there is no known universal
+counterpart of this subset-labelled cut algebra
+\cite{Abreu:2021coaction}.  Already the sunrise graph probes an elliptic
+curve, so neither the choice of master integrands nor the choice of dual
+contours is automatic.
+
+The unequal-mass sunrise is nevertheless an unusually clean laboratory.  It
+has seven master integrals, admits an \(\eps\)-form in coordinates on
+\(\overline{\mathcal M}_{1,3}\), and reduces to a three-master system on the
+equal-mass locus \cite{Bogner:2019lfa}.  We exploit these facts in the reverse
+direction: boundary conditions for a sufficiently large collection of cuts
+are transported to one common kinematic limit, where linear algebra exposes
+the independent cycles.
+
+There are three points at which a numerical list of periods would be
+insufficient.  First, contour orientations and Wick-rotation phases must be
+fixed before cuts can be compared.  Second, the equal-mass limit degenerates
+one of the useful maximal contours.  Third, the fourth maximal contour ends
+at infinity and one dotted representative is not integrable at
+\(\eps=0\) before analytic continuation.  We treat all three directly at the
+level of the Baikov representation.
+
+Our main result is a rank-seven \(7\times11\) period matrix.  The four
+relations among its columns are complete, and seven explicit linear
+combinations of contours give the identity matrix at leading order.  Under
+the boundary-coaction assumption of Sec.~\ref{sec:differential-equations},
+these dual cycles select the induced transported-period-algebra coaction
+\begin{equation}
+ \Delta\!\left(\int_{\gamma}\omega_i\right)
+ =
+ \sum_{k=1}^{7}
+ \left(\int_{\gamma}\omega_k\right)
+ \otimes
+ \left(\int_{\Gamma_k}\omega_i\right),
+ \label{eq:diagrammatic-coaction-intro}
+\end{equation}
+where \(\{\omega_i\}\) is the canonical integrand basis and
+\(\{\Gamma_i\}\) is the leading dual contour basis constructed below.
+We also make the connection with monodromy explicit.  With a
+clockwise discontinuity normalized by \(2\pi\ii\eps\), the
+single-mass discontinuities are precisely the one-line cuts.  The physical
+\(p^2\) discontinuity is a maximal cut with a convention-sensitive minus
+sign.  These identities transport the cut coefficients
+directly to discontinuity coefficients through \(\eps^4\).  Independent
+based-loop transports and coefficientwise reconstruction then verify the
+corresponding full-\(\ii\pi\)-quotient statements, including three
+sequential monodromies, to the same order.
+We also compare the resulting cut space directly with the one-loop
+single--double-cut identity, the one-loop deformation of dual contours, and
+the composition law for iterated discontinuities.  This separates genuinely
+topological statements, such as Cutkosky's theorem and first-entry
+compatibility, from relations that rely on the special one-loop homology.
+
+\section{Integral family and conventions}
+\label{sec:conventions}
+
+We work in \(d=2-2\eps\) dimensions and use
+\begin{equation}
+ S_{\nu_1\nu_2\nu_3}
+ =
+ e^{2\gamma_E\eps}
+ \int\frac{\dd^d k_1}{\ii\pi^{d/2}}
+     \frac{\dd^d k_2}{\ii\pi^{d/2}}\,
+ \frac{1}{D_1^{\nu_1}D_2^{\nu_2}D_3^{\nu_3}},
+ \label{eq:family}
+\end{equation}
+with Minkowski denominators
+\begin{equation}
+ D_1=m_1^2-k_1^2,\qquad
+ D_2=m_2^2-k_2^2,\qquad
+ D_3=m_3^2-(p-k_1-k_2)^2.
+ \label{eq:denominators}
+\end{equation}
+The continuation from the Euclidean representation is fixed by
+\begin{equation}
+ S^{\mathrm M}(p^2,m_i^2)
+ =-\left.S^{\mathrm E}(p_E^2,m_i^2)\right|_{p_E^2=-p^2}.
+ \label{eq:wick-rule}
+\end{equation}
+This rule is also imposed on the cut representations.  With it, every
+contour considered below satisfies the same Minkowski differential equation.
+
+We denote an uncut propagator by \(0\) and a cut propagator by \(X\).  Thus
+\(\gamma_{X00}\) cuts \(D_1\), while \(\gamma_{XX0}\) cuts \(D_1,D_2\).
+Four triple-cut contours are denoted
+\(\gamma_{XXX_1},\ldots,\gamma_{XXX_4}\).  They differ by the pair of Baikov
+branch points joined by the integration path.
+
+For generating and transporting differential equations it is convenient to
+use the FIRE-ordered vector
+\begin{equation}
+ \mathbf I=
+ (S_{011},S_{101},S_{110},S_{111},S_{112},S_{121},S_{211})^T,
+ \qquad
+ \mathbf q=\eps^2\mathbf I.
+ \label{eq:fire-basis}
+\end{equation}
+The common factor in \(\mathbf q\) makes every boundary family finite without
+changing the connection.
+
+\section{Differential equations and coaction transport}
+\label{sec:differential-equations}
+
+\subsection{Exact unequal-mass connection}
+
+Integration-by-parts reduction gives
+\begin{equation}
+ \dd\mathbf I
+ =
+ \left(
+ A_p\,\dd p^2+
+ A_1\,\dd m_1^2+
+ A_2\,\dd m_2^2+
+ A_3\,\dd m_3^2
+ \right)\mathbf I,
+ \label{eq:exact-de}
+\end{equation}
+where the four \(A_i\) are rational \(7\times7\) matrices.  We generated them
+from the family in \eqref{eq:denominators} with FIRE~7.  Two compact checks
+are worth recording.  The undotted row is
+\begin{equation}
+ \frac{\partial S_{111}}{\partial p^2}
+ =
+ \frac{d-3}{p^2}S_{111}
+ +\frac{m_3^2}{p^2}S_{112}
+ +\frac{m_2^2}{p^2}S_{121}
+ +\frac{m_1^2}{p^2}S_{211},
+ \label{eq:undotted-row}
+\end{equation}
+and simultaneous scaling gives the exact matrix identity
+\begin{equation}
+ p^2A_p+\sum_{i=1}^3m_i^2A_i
+ =
+ \operatorname{diag}\!\left(
+ d-\nu_1-\nu_2-\nu_3
+ \right)_{\mathbf I}.
+ \label{eq:scaling-identity}
+\end{equation}
+All six curvature matrices vanish.  On setting
+\(m_1^2=m_2^2=m_3^2=1\), \eqref{eq:exact-de} reproduces the known
+three-master equal-mass system.
+
+\subsection{Canonical boundary basis}
+
+The canonical basis of Ref.~\cite{Bogner:2019lfa} simplifies at
+\(p^2=x\to0^+\), \(m_i^2=1\), to
+\begin{equation}
+\begin{aligned}
+ B_1&=\eps^2S_{101},&
+ B_2&=\eps^2S_{011},\\
+ B_3&=\eps^2S_{110},&
+ B_4&=\frac{\sqrt3}{2}\eps^2S_{111},\\
+ B_5&=\eps(2S_{112}-S_{121}-S_{211}),&
+ B_6&=\eps(S_{121}-S_{211}),\\
+ B_7&=\frac{\sqrt3\,\eps}{4}
+ \left[
+ 2(S_{112}+S_{121}+S_{211})-(5\eps+2)S_{111}
+ \right].
+\end{aligned}
+ \label{eq:canonical-boundary-basis}
+\end{equation}
+We write \(\omega_i\) for an integrand representative of \(B_i\), in the
+order displayed in \eqref{eq:canonical-boundary-basis}.
+In particular, the three subtopologies are distinct.  Repeating
+\(\eps^2S_{110}\) for \(B_2\) and \(B_3\) would make the leading period
+matrix singular.
+
+\subsection{Why a boundary coaction transports}
+
+Let \(\Gamma_a\) be seven cycles and \(\omega_i\) seven canonical
+integrands.  We use the convention
+\begin{equation}
+ \Pi_{ai}=\int_{\Gamma_a}\omega_i,
+ \label{eq:square-period}
+\end{equation}
+so cycles label rows and integrands label columns.  This convention matters:
+the transposed convention is used later for displaying many more contours.
+For a canonical system, \(\Pi\) obeys a right differential equation
+\begin{equation}
+ \dd\Pi=\eps\,\Pi\,\Omega,
+ \label{eq:right-de}
+\end{equation}
+with a matrix \(\Omega\) of weight-one one-forms.
+Equivalently, if the usual column vector of masters obeys
+\(\dd\mathbf f=\eps A\mathbf f\), then \(\Omega=A^T\).
+
+Suppose \(\Pi^{(0)}=I\), coefficients of order \(n\) have weight \(n\), and
+the coaction at one boundary point is
+\begin{equation}
+ \Delta\Pi_{ai}^{(n)}
+ =
+ \sum_{r=0}^{n}\sum_{k=1}^7
+ \Pi_{ak}^{(r)}\otimes\Pi_{ki}^{(n-r)}.
+ \label{eq:boundary-coaction}
+\end{equation}
+Using
+\((1\otimes\dd)\Delta f=\Delta(\dd f)\), the recurrence obtained from
+\eqref{eq:right-de} proves \eqref{eq:boundary-coaction} at the next order up
+to constants.  Evaluating at the boundary sets those constants to zero.
+Induction therefore transports
+\begin{equation}
+ \Delta\Pi_{ai}
+ =
+ \sum_{k=1}^7\Pi_{ak}\otimes\Pi_{ki}
+ \label{eq:matrix-coaction}
+\end{equation}
+throughout any simply connected transport domain.  Equation
+\eqref{eq:diagrammatic-coaction-intro} is the same statement for an arbitrary
+contour.  We use this as a coaction on the transported period algebra; no
+claim about a separate motivic construction is required.
+
+\section{Boundary conditions from regions and Baikov cuts}
+\label{sec:boundaries}
+
+\subsection{Frobenius data}
+
+All asymptotic boundaries are encoded as Frobenius series.  If \(y=0\) is a
+boundary and
+\begin{equation}
+ y\frac{\dd\mathbf q}{\dd y}
+ =\left(\sum_{n\geq0}B_ny^n\right)\mathbf q,
+\end{equation}
+then a sector
+\(\mathbf q=y^\lambda\sum_{n\geq0}\mathbf c_ny^n\) obeys
+\begin{equation}
+ \bigl[(\lambda+n)I-B_0\bigr]\mathbf c_n
+ =
+ \sum_{k=1}^n B_k\mathbf c_{n-k}.
+ \label{eq:frobenius-recurrence}
+\end{equation}
+Thus an exponent, a leading vector, and one scalar amplitude determine the
+complete local solution.
+
+Write \(\cN=e^{2\gamma_E\eps}\).  Table~\ref{tab:frobenius-data} gives the
+independent seeds in the order \eqref{eq:fire-basis}.  Permuting propagators
+gives the remaining one- and two-line cuts.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\textwidth}{
+ @{}llc
+ >{\raggedright\arraybackslash}p{0.285\textwidth}
+ >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Contour} & \textbf{Local variable} & \(\boldsymbol{\lambda}\) &
+\(\boldsymbol{\mathbf c_0}\) & \(\boldsymbol{A}\)\\
+\midrule
+\multirow{3}{*}{\(000\)} & \multirow{3}{*}{\(y=-1/p^2\)} & \(0\) &
+\((1,1,1,0,0,0,0)\) & \(\cN\eps^2\Gamma(\eps)^2\)\\
+ & & \(1+\eps\) &
+\((0,0,0,1,\eps/3,\eps/3,\eps/3)\) &
+\(\displaystyle\frac{3\cN\eps^3\Gamma(-\eps)^2\Gamma(\eps)^2}
+{\Gamma(-2\eps)}\)\\
+ & & \(1+2\eps\) &
+\((0,0,0,1,0,0,0)\) &
+\(\displaystyle\frac{2\cN\eps^3\Gamma(-\eps)^3\Gamma(2\eps)}
+{\Gamma(-3\eps)}\)\\
+\addlinespace[3pt]
+\multirow{2}{*}{\(\mathrm{X00}\)} & \multirow{2}{*}{\(y=-1/p^2\)} & \(0\) &
+\((0,1,1,0,0,0,0)\) &
+\(\displaystyle-\frac{\cN e^{\ii\pi\eps}\eps\Gamma(\eps)}
+{\Gamma(-\eps)}\)\\
+ & & \(1+\eps\) &
+\((0,0,0,1,0,0,\eps)\) &
+\(\displaystyle-\frac{\cN e^{\ii\pi\eps}\eps^2
+\Gamma(\eps)\Gamma(-\eps)}{\Gamma(-2\eps)}\)\\
+\addlinespace[3pt]
+\(\mathrm{XX0}\) & \(y=1/p^2\) & \(0\) &
+\((0,0,1,0,0,0,0)\) &
+\(\displaystyle\frac{\cN}{\Gamma(-\eps)^2}\)\\[5pt]
+\(\mathrm{XXX}_1\) & \(y=p^2\) & \(0\) &
+\((0,0,0,1,\frac{1+2\eps}{3},\frac{1+2\eps}{3},
+\frac{1+2\eps}{3})\) &
+\(\eps^2S_{111}^{XXX_1}(0)\)\\[5pt]
+\(\mathrm{XXX}_2\) & \(y=9-p^2\) & \(-1-2\eps\) &
+\((0,0,0,0,1,1,1)\) &
+\(6\eps^3S_{111}^{XXX_2}|_{y^{-2\eps}}\)\\[5pt]
+\(\mathrm{XXX}_3\) & \(y=p^2\) & \(\eps\) &
+\((0,0,0,0,0,-1,1)\) &
+\(\displaystyle\frac{e^{-2\pi\ii\eps}\cN\eps^3
+\Gamma(-\eps)\Gamma(\eps)}{4\pi^2\Gamma(-2\eps)}\)\\
+\bottomrule
+\end{tabularx}
+\caption{Independent Frobenius seeds, with the vector and its scalar
+amplitude displayed separately.}
+\label{tab:frobenius-data}
+\end{table}
+
+The one-line hard-region amplitude in Table~\ref{tab:frobenius-data} has a
+minus sign.  It follows from the region integral and is required by the
+transported period matrix.
+
+\subsection{Uncut boundary from expansion by regions}
+
+The region calculation starts from the projective Symanzik representation
+\begin{equation}
+ S_{111}
+ =
+ \cN\Gamma(1+2\eps)
+ \int_{\alpha_i\geq0}\!\!\Omega\,
+ \frac{\mathcal U^{3\eps}}{(\mathcal F-\ii0)^{1+2\eps}},
+ \qquad
+ \Omega=\prod_{i=1}^3\dd\alpha_i\,
+ \delta\!\left(1-\sum_{i=1}^3\alpha_i\right),
+ \label{eq:parametric-sunrise}
+\end{equation}
+where
+\begin{equation}
+ \mathcal U=\alpha_1\alpha_2+\alpha_2\alpha_3+\alpha_3\alpha_1,
+ \qquad
+ \mathcal F=
+ \mathcal U\sum_{i=1}^3m_i^2\alpha_i
+ -p^2\alpha_1\alpha_2\alpha_3 .
+ \label{eq:symanzik-polynomials}
+\end{equation}
+The sign of the infinitesimal part in
+\eqref{eq:parametric-sunrise} fixes all phases below.
+
+At equal mass and \(p^2=-1/y\), \(y\to0^+\), the Newton polytope gives seven
+projective scalings.  One convenient set of representatives is
+\begin{equation}
+\begin{gathered}
+ (0,-1,-1),\quad(0,-1,0),\quad(0,0,-1),\quad(0,0,0),\\
+ (0,0,1),\quad(0,1,0),\quad(0,1,1),
+\end{gathered}
+\label{eq:uncut-region-vectors}
+\end{equation}
+where a common shift is immaterial because of projectivity.  Substitution of
+each scaling into \eqref{eq:parametric-sunrise} reduces the leading
+coefficient to beta integrals.  After projective shifts, the seven regions
+fall into three symmetry classes:
+\begin{equation}
+\begin{array}{c@{\qquad}c@{\qquad}l}
+\text{multiplicity}&\text{power of }y&
+ \text{contribution of one representative}\\[2pt]
+3&y&
+ \cN\Gamma(\eps)^2y\\[2pt]
+3&y^{1+\eps}&
+ \displaystyle
+ \cN\frac{\eps\Gamma(-\eps)^2\Gamma(\eps)^2}
+ {\Gamma(-2\eps)}y^{1+\eps}\\[7pt]
+1&y^{1+2\eps}&
+ \displaystyle
+ \cN\frac{2\eps\Gamma(-\eps)^3\Gamma(2\eps)}
+ {\Gamma(-3\eps)}y^{1+2\eps}.
+\end{array}
+\label{eq:uncut-region-classes}
+\end{equation}
+For example, the all-hard region keeps
+\(\alpha_1\alpha_2\alpha_3/y\) in \(\mathcal F\); its projective integral
+gives the last row.  In the three one-soft regions one parameter integral is
+\[
+ \int_0^\infty u^{-1-\eps}(1+u)^{-1-\eps}\dd u
+ =\frac{\Gamma(-\eps)\Gamma(1+2\eps)}{\Gamma(1+\eps)}
+\]
+by analytic continuation, and a second Euler integral gives the middle row.
+The remaining three regions factorize into the two tadpoles in the first
+row.  Summing the multiplicities gives
+\begin{equation}
+\begin{split}
+ S_{111}^{000}\sim\cN\bigg[
+ &3\Gamma(\eps)^2y
+ +\frac{3\eps\Gamma(-\eps)^2\Gamma(\eps)^2}
+        {\Gamma(-2\eps)}y^{1+\eps}\\
+ &+\frac{2\eps\Gamma(-\eps)^3\Gamma(2\eps)}
+        {\Gamma(-3\eps)}y^{1+2\eps}
+ \bigg].
+\end{split}
+\label{eq:uncut-region-sum}
+\end{equation}
+This derivation explains why all three powers in
+Table~\ref{tab:frobenius-data} are required: none is an arbitrary homogeneous
+solution added after the fact.
+
+The dotted boundary follows without a second region analysis.  On the
+equal-mass line, with \(X=p^2\), the exact differential equation gives
+\begin{equation}
+ S_{211}
+ =
+ \frac{X\partial_XS_{111}+(1+2\eps)S_{111}}{3}.
+ \label{eq:dotted-from-undotted}
+\end{equation}
+Inserting \eqref{eq:uncut-region-sum} cancels the
+\(y^{1+2\eps}\) region and gives the dotted entries in the leading vector.
+Finally,
+\begin{equation}
+ S_{110}=S_{101}=S_{011}=\cN\Gamma(\eps)^2
+\label{eq:double-tadpole}
+\end{equation}
+is the product of two one-loop tadpoles.
+
+\subsection{One- and two-line boundaries}
+
+After taking the \(D_1\) residue, the projective representation of the
+one-line cut has the three region vectors
+\begin{equation}
+ (0,-1,-1,-1),\qquad(0,0,0,0),\qquad(0,1,1,1).
+\label{eq:one-line-regions}
+\end{equation}
+The two endpoint regions are equal.  Separating them from the central region
+makes the relative factor of two and the sign transparent:
+\begin{equation}
+\begin{array}{c@{\qquad}c@{\qquad}l}
+\text{multiplicity}&\text{power of }y&
+ \text{contribution of one representative}\\[2pt]
+2&y&
+ \displaystyle-\cN e^{\ii\pi\eps}
+ \frac{\Gamma(\eps)}{\eps\Gamma(-\eps)}y\\[7pt]
+1&y^{1+\eps}&
+ \displaystyle-\cN e^{\ii\pi\eps}
+ \frac{\Gamma(\eps)\Gamma(-\eps)}
+ {\Gamma(-2\eps)}y^{1+\eps}.
+\end{array}
+\label{eq:one-line-region-classes}
+\end{equation}
+Adding the three beta integrals gives
+\begin{equation}
+ S_{111}^{X00}\sim
+ -\cN e^{\ii\pi\eps}\Gamma(\eps)
+ \left[
+  y^{1+\eps}\frac{\Gamma(-\eps)}{\Gamma(-2\eps)}
+  +\frac{2y}{\eps\Gamma(-\eps)}
+ \right].
+\label{eq:one-line-region-sum}
+\end{equation}
+Both terms inherit the same overall minus sign.  It comes from the cut
+residue together with the \(\mathcal F-\ii0\) boundary value and is also
+required for the cut solution to obey the common differential equation.  The
+factorized subtopologies are
+\begin{equation}
+ \eps S_{110}^{X00}=\eps S_{101}^{X00}
+ =-\cN e^{\ii\pi\eps}
+   \frac{\Gamma(\eps)}{\Gamma(-\eps)},
+ \qquad S_{011}^{X00}=0 .
+\label{eq:one-line-subtopologies}
+\end{equation}
+Equations \eqref{eq:one-line-region-sum} and
+\eqref{eq:one-line-subtopologies}, followed by the Frobenius recurrence,
+give the two \(X00\) rows of Table~\ref{tab:frobenius-data}.
+
+For the double cut, let \(s>0\) be the remaining radial Baikov variable and
+let \(u=k_2\cdot p\).  The first integration runs between the Gram roots
+\(-\sqrt{p^2s}<u<\sqrt{p^2s}\).  At leading power it is
+\begin{equation}
+ \int_{-\sqrt{p^2s}}^{\sqrt{p^2s}}
+ (p^2s-u^2)^{-\frac12-\eps}\dd u
+ =
+ (p^2s)^{-\eps}
+ B\!\left(\frac12,\frac12-\eps\right).
+\label{eq:two-line-first-beta}
+\end{equation}
+Writing the cut mass as \(m^2=-M^2\), the remaining compact interval gives
+\begin{equation}
+ \int_0^{4M^2}
+ s^{-\frac12-\eps}(4M^2-s)^{-\frac32-\eps}\dd s
+ =
+ (4M^2)^{-1-2\eps}
+ B\!\left(\frac12-\eps,-\frac12-\eps\right),
+\label{eq:two-line-second-beta}
+\end{equation}
+where the right-hand side defines the required analytic continuation.
+Combining the beta functions with the cut normalization and setting
+\(p^2=1/y\) gives
+\begin{equation}
+\begin{aligned}
+ S_{111}^{XX0}&\sim
+ -\frac{\cN y}{\eps^2\Gamma(-\eps)^2},&
+ S_{211}^{XX0}=S_{121}^{XX0}
+ &=\frac{\cN y}{\eps\Gamma(-\eps)^2},\\
+ \eps S_{110}^{XX0}
+ &=\frac{\cN}{\eps\Gamma(-\eps)^2},&
+ S_{101}^{XX0}=S_{011}^{XX0}&=0 .
+\end{aligned}
+\label{eq:two-line-boundary}
+\end{equation}
+Thus the \(y^0\) seed of \(\mathbf q\) lies entirely in the \(S_{110}\)
+subtopology; the top sector first appears at the next spatial order and is
+fixed by \eqref{eq:frobenius-recurrence}.  Permuting the masses and
+propagators gives the other one- and two-line cuts.
+
+\subsection{Common maximal-cut representation}
+
+For all triple cuts, introduce the Euclidean Baikov variables
+\[
+ s=k_2^2,\qquad s_2=k_2\!\cdot p_E,\qquad
+ s_3=k_1^2,\qquad s_4=k_1\!\cdot k_2 .
+\]
+The three cut denominators are
+\[
+ D_1=s_3+m_1^2,\quad
+ D_2=s_3+2s_4+s+m_2^2,\quad
+ D_3=s+2s_2+p_E^2+m_3^2 .
+\]
+The determinant of the change
+\((s_3,s_4,s_2)\mapsto(D_1,D_2,D_3)\) is \(4\).  Taking the three residues
+therefore leaves the Jacobian \(1/4\) and the two Gram polynomials
+\begin{align}
+ B_1(s)&=-m_1^2s-\frac{(m_1^2-m_2^2-s)^2}{4}
+       =-\frac{(s-a_1)(s-a_2)}4,\nonumber\\
+ B_2(s)&=p_E^2s-\frac{(s+p_E^2+m_3^2)^2}{4}
+       =-\frac{(s-a_3)(s-a_4)}4.
+ \label{eq:baikov-polynomials}
+\end{align}
+The undotted period is
+\begin{equation}
+ S_{111}^{E,\gamma}
+ =
+ -\frac{\cN(p_E^2)^\eps}
+ {4\pi\,\Gamma(\frac12-\eps)^2}
+ \int_\gamma\dd s\,
+ s^\eps B_1(s)^{-\frac12-\eps}
+ B_2(s)^{-\frac12-\eps}.
+ \label{eq:common-maximal}
+\end{equation}
+The normalization in \eqref{eq:common-maximal} follows from the two angular
+integrations.  With \(\nu=\frac12+\eps\), differentiating a residue while
+holding the other two \(D_i\) fixed shows that dotted residues multiply its
+integrand by
+\begin{align}
+ S_{211}:&\quad-\nu\,\frac{s+m_1^2-m_2^2}{2B_1(s)},\nonumber\\
+ S_{121}:&\quad-\nu\,\frac{s-m_1^2+m_2^2}{2B_1(s)},\nonumber\\
+ S_{112}:&\quad-\nu\,\frac{s+p_E^2+m_3^2}{2B_2(s)}.
+ \label{eq:dotted-factors}
+\end{align}
+
+\subsection{The first three maximal contours}
+
+On the first physical component, a rational endpoint map sends the contour to
+\(t\in(0,\infty)\).  At \(p^2\to0^+\), the remaining integral is
+\begin{equation}
+ \int_0^\infty
+ t^{-\eps-\frac12}(1+t)^{2\eps-1}\dd t
+ =
+ B\!\left(\frac12-\eps,\frac12-\eps\right).
+ \label{eq:maximal-one-beta}
+\end{equation}
+Combining this beta integral with \eqref{eq:common-maximal} gives
+\begin{equation}
+ S_{111}^{XXX_1}(0)
+ =
+ \frac{3^{-\eps-\frac12}\cN}
+ {2\pi\eps\Gamma(-2\eps)}
+ =
+ -\frac{3^{-\eps-\frac12}\cN}
+ {\pi\Gamma(1-2\eps)}.
+ \label{eq:maximal-one-boundary}
+\end{equation}
+The second form makes clear that the sign is negative.  With
+\(\gtilde_{XXX_1}=\ii\pi\gamma_{XXX_1}/\eps^2\), it gives
+\(\int_{\gtilde_{XXX_1}}\omega_4=-\ii/2\).
+
+At the threshold \(p^2=9-y\), \(y\to0^+\), two adjacent branch points
+coalesce.  Rescaling their separation extracts \(y^{-2\eps}\); the finite
+endpoint integral is again \eqref{eq:maximal-one-beta}.  The second physical
+component therefore gives
+\begin{equation}
+ S_{111}^{XXX_2}
+ \sim
+ \frac{3^{3\eps-\frac12}\cN\,y^{-2\eps}}
+ {8\pi\eps\Gamma(-2\eps)}.
+ \label{eq:maximal-two-boundary}
+\end{equation}
+The sign in \eqref{eq:maximal-two-boundary} is again fixed by the Baikov
+integral.  Transport from \(9^{-}\) to the equal-mass tangential point crosses
+the pseudothreshold on the upper rim.  The resulting monodromy changes the
+finite normalized period to \(-3\ii/4\).  Using the lower rim instead would
+give its complex conjugate, \(+3\ii/4\): before the rim prescription, both
+the differential equation and the threshold seed are real.
+
+For the third contour, take
+\(m_1^2=-1\), \(m_2^2=-(1+\eta)^2\), and \(s=\eta^2u\).
+Then
+\begin{equation}
+ a_1=\eta^2,\qquad
+ B_1(\eta^2u)=-\eta^2(1-u)+\order(\eta^3),
+\end{equation}
+and the interval \(0<s<a_1\) degenerates to \(0<u<1\).  The measure makes
+the undotted integral and \(S_{112}\) vanish.  The first two dotted factors
+in \eqref{eq:dotted-factors} instead supply one inverse power of \(\eta\),
+with opposite signs.  Their remaining integral is
+\begin{equation}
+ \int_0^1u^\eps(1-u)^{-\frac32-\eps}\dd u
+ =
+ B\!\left(1+\eps,-\frac12-\eps\right)
+ \label{eq:maximal-three-beta}
+\end{equation}
+by analytic continuation.  We direct the contour from \(s=0\) to \(s=a_1\),
+with principal powers continued from masses below their cuts.  This yields
+\begin{equation}
+ e^{2\pi\ii\eps}S_{211}^{XXX_3}
+ =
+ \frac{\cN\eps(p^2)^\eps
+ \Gamma(-\eps)\Gamma(\eps)}
+ {4\pi^2\Gamma(-2\eps)},
+ \qquad
+ S_{121}^{XXX_3}=-S_{211}^{XXX_3}.
+ \label{eq:maximal-three-boundary}
+\end{equation}
+This scaling derivation replaces an ambiguous equal-mass limit and fixes the
+orientation of the degenerate interval.  Reversing the directed interval
+flips the entire \(XXX_3\) column.
+
+\subsection{Analytic regularization of the fourth contour}
+\label{sec:maximal-four}
+
+For
+\begin{equation}
+ (p^2,m_1^2,m_2^2,m_3^2)=(-256,-1,-64,-16),
+\end{equation}
+the roots are \((a_1,a_2,a_3,a_4)=(49,81,144,400)\).  The fourth contour is
+\(s\in(400,\infty)\).  After \(s=400/t\), the \(S_{112}\) integrand has the
+form \((1-t)^{-\nu-1}h(t,\eps)\).  To make all endpoint factors explicit,
+define
+\begin{equation}
+\begin{split}
+ C(\eps)={}&
+ -\frac{\cN\,256^\eps}{4\pi\Gamma(\frac12-\eps)^2}\,
+ 16^\nu\,400^{-1-3\eps}e^{-2\pi\ii\nu},\\
+ W(t,\eps)={}&
+ C(\eps)t^{3\eps}
+ \prod_{\rho\in\{49,81,144\}}
+ \left(1-\frac{\rho t}{400}\right)^{-\nu}.
+\end{split}
+\label{eq:maximal-four-weight}
+\end{equation}
+The four Euclidean integrands, in the order
+\((S_{111},S_{112},S_{121},S_{211})\), are \(W(t,\eps)\) times
+\begin{equation}
+\begin{gathered}
+ (1-t)^{-\nu},\\
+ (1-t)^{-\nu-1}\frac{\nu t(5+3t)}{40(25-9t)},\\
+ (1-t)^{-\nu}
+ \frac{2\nu t(400-63t)}{(400-49t)(400-81t)},\\
+ (1-t)^{-\nu}
+ \frac{2\nu t(400+63t)}{(400-49t)(400-81t)}.
+\end{gathered}
+\label{eq:maximal-four-integrands}
+\end{equation}
+Only the second line is non-integrable near \(\eps=0\).  Writing its smooth
+factor as \(h(t,\eps)\), its analytic continuation is
+\begin{equation}
+ \int_0^1\dd t\,(1-t)^{-\nu-1}h(t,\eps)
+ =
+ \int_0^1\dd t\,(1-t)^{-\nu-1}
+ [h(t,\eps)-h(1,\eps)]
+ -\frac{h(1,\eps)}{\nu}.
+ \label{eq:analytic-regularization}
+\end{equation}
+The right-hand side is integrable near \(\eps=0\).  For the numerical
+boundary, we first substitute \(t=1-u^2\), expand the regularized integrands
+coefficient by coefficient in \(\eps\), and then integrate at 400-digit
+working precision.  The substitution removes
+the square-root endpoint before numerical quadrature.  At \(\eps=0\),
+principal powers above the real cut give
+\begin{align}
+ (S_{111},S_{112},S_{121},S_{211})^E
+ ={}&(
+  6.6098419505704429\times10^{-4},
+ -1.3345550702470969\times10^{-5},\nonumber\\
+ &1.3479065912364580\times10^{-6},
+  1.7548243997170946\times10^{-6}).
+ \label{eq:maximal-four-numbers}
+\end{align}
+The Minkowski boundary is the negative of
+\eqref{eq:maximal-four-numbers}.  Direct integration in the common
+convergence strip at \(\eps=-3/5\) agrees with
+\eqref{eq:analytic-regularization} to \(1.48\times10^{-98}\).  Independent
+360- and 400-digit tanh--sinh evaluations agree to
+\(1.09\times10^{-353}\) in the worst scaled coefficient.
+
+\section{Transport to the equal-mass boundary}
+\label{sec:transport}
+
+We transport with the recurrence-based series algorithm implemented in
+DiffExp2 \cite{Hidding:2021bpa}.  The exact unequal-mass connection is used
+for the fourth contour; on the equal-mass line the connection splits into a
+three-dimensional symmetric block and a four-dimensional standard block.
+This decomposition reduces the cost without changing the solution.
+
+For real-line transport the branch prescription is
+\begin{equation}
+ p^2+\ii0,\qquad m_i^2-\ii0,\qquad
+ p^2-\left(\pm\sqrt{m_1^2}\pm\sqrt{m_2^2}\pm\sqrt{m_3^2}\right)^2+\ii0.
+ \label{eq:prescription}
+\end{equation}
+In particular,
+\(\log(-r+\ii0)=\log r+\ii\pi\) for \(r>0\).  We retain this logarithm as
+an exact Frobenius sector at the singular endpoint rather than evaluating at
+a small nonzero proxy.  This avoids power-suppressed contamination of the
+\(\eps\)-expansion.
+For \(XXX_4\) we use a simultaneous complex homotopy from the Euclidean
+boundary to a regular equal-mass anchor: the three masses pass below their
+cuts while \(p^2\) passes above its singularities.  Flatness of the exact
+connection makes the result independent of deformations that preserve the
+prescription.
+
+The contour normalizations that give finite leading periods are
+\begin{align}
+ \gtilde_{000}&=\gamma_{000},&
+ \gtilde_{X00}&=\frac{\gamma_{X00}}{\eps},&
+ \gtilde_{0X0}&=\frac{\gamma_{0X0}}{\eps},&
+ \gtilde_{00X}&=\frac{\gamma_{00X}}{\eps},\nonumber\\
+ \gtilde_{XX0}&=\frac{\ii\pi}{\eps}\gamma_{XX0},&
+ \gtilde_{X0X}&=\frac{\ii\pi}{\eps}\gamma_{X0X},&
+ \gtilde_{0XX}&=\frac{\ii\pi}{\eps}\gamma_{0XX},\nonumber\\
+ \gtilde_{XXX_1}&=\frac{\ii\pi}{\eps^2}\gamma_{XXX_1},&
+ \gtilde_{XXX_j}&=\frac{\pi^2}{\eps}\gamma_{XXX_j},
+ \quad j=2,3,4.
+ \label{eq:contour-normalizations}
+\end{align}
+
+\section{Period matrix, cut relations, and dual contours}
+\label{sec:period-matrix}
+
+For displaying all eleven contours, we transpose the convention of
+\eqref{eq:square-period} and write
+\begin{equation}
+ P_{ia}=\int_{\gtilde_a}\omega_i.
+\end{equation}
+In the column order
+\[
+ (000,X00,0X0,00X,XX0,X0X,0XX,XXX_1,XXX_2,XXX_3,XXX_4),
+\]
+the leading matrix is
+\begin{equation}
+ P^{(0)}=
+ \begin{pmatrix}
+1&1&0&1&0&0&0&0&0&0&0\\
+1&0&1&1&0&0&0&0&0&0&0\\
+1&1&1&0&0&0&0&0&0&0&0\\
+0&0&0&0&0&0&0&-\frac{\ii}{2}&0&0&0\\
+0&1&1&-2&0&0&0&0&0&0&-1\\
+0&1&-1&0&0&0&0&0&0&-1&0\\
+0&0&0&0&-\frac{\ii}{2}&-\frac{\ii}{2}&-\frac{\ii}{2}&
+ \frac{\ii}{4}&-\frac{3\ii}{4}&0&-\frac{\ii}{4}
+ \end{pmatrix}.
+ \label{eq:leading-period-matrix}
+\end{equation}
+The maximum numerical error in \eqref{eq:leading-period-matrix} is
+\(2.58\times10^{-85}\).
+
+\subsection{Complete cut relations}
+
+The matrix has rank seven.  Its nullspace is four-dimensional and is spanned
+by
+\begin{align}
+ 2\gtilde_{000}
+ -\gtilde_{X00}-\gtilde_{0X0}-\gtilde_{00X}&=0,\nonumber\\
+ \gtilde_{XX0}-\gtilde_{X0X}&=0,\nonumber\\
+ \gtilde_{XX0}-\gtilde_{0XX}&=0,\nonumber\\
+ 3\gtilde_{XX0}-2\gtilde_{XXX_2}&=0.
+ \label{eq:cut-relations}
+\end{align}
+These are therefore all linear relations among the eleven selected,
+normalized columns at leading order.  Their
+\(\eps\)-dependent deformations, including the monodromy terms introduced by
+\eqref{eq:prescription}, are constructed in
+Sec.~\ref{sec:higher-orders} below.
+
+There is also a useful quotient statement, which is the meaning of
+``modulo \(\ii\pi\)'' throughout this paper.  Let
+\(\mathcal A=\bigoplus_w\mathcal A_w\) be the weight-graded algebra generated
+by the reconstructed boundary periods.  The quotient is
+\begin{equation}
+ \overline{\mathcal A}
+ =
+ \mathcal A/(\ii\pi\,\mathcal A).
+ \label{eq:mod-ipi-quotient}
+\end{equation}
+Thus at weight \(w\) one may discard \(\ii\pi\) times \emph{any} element of
+\(\mathcal A_{w-1}\), not merely a scalar multiple of \(\ii\pi\).
+Substitution of the exact PSLQ reconstruction shows that each residual in
+\eqref{eq:cut-relations} belongs to this ideal coefficient by coefficient
+through \(\eps^4\), including every power of the boundary logarithm.  The
+fixed leading relation vectors therefore remain valid in
+\(\overline{\mathcal A}\) to the computed order.
+
+\subsection{Dual contour basis}
+
+The following seven combinations diagonalize
+\eqref{eq:leading-period-matrix}:
+\begin{align}
+ \Gamma_1={}&
+ \tfrac12\gtilde_{X00}-\tfrac12\gtilde_{0X0}
+ +\tfrac12\gtilde_{00X}
+ +\tfrac13\gtilde_{XXX_2}
+ +\gtilde_{XXX_3}-\gtilde_{XXX_4},\nonumber\\
+ \Gamma_2={}&
+ -\tfrac12\gtilde_{X00}+\tfrac12\gtilde_{0X0}
+ +\tfrac12\gtilde_{00X}
+ +\tfrac13\gtilde_{XXX_2}
+ -\gtilde_{XXX_3}-\gtilde_{XXX_4},\nonumber\\
+ \Gamma_3={}&
+ \tfrac12\gtilde_{X00}+\tfrac12\gtilde_{0X0}
+ -\tfrac12\gtilde_{00X}
+ -\tfrac23\gtilde_{XXX_2}
+ +2\gtilde_{XXX_4},\nonumber\\
+ \Gamma_4={}&
+ 2\ii\gtilde_{XXX_1}+\tfrac{2\ii}{3}\gtilde_{XXX_2},\nonumber\\
+ \Gamma_5={}&+\tfrac13\gtilde_{XXX_2}-\gtilde_{XXX_4},\nonumber\\
+ \Gamma_6={}&-\gtilde_{XXX_3},\nonumber\\
+ \Gamma_7={}&+\tfrac{4\ii}{3}\gtilde_{XXX_2}.
+ \label{eq:dual-contours}
+\end{align}
+Indeed,
+\begin{equation}
+ \int_{\Gamma_a}\omega_i=\delta_{ai}+\order(\eps).
+ \label{eq:duality}
+\end{equation}
+Writing \(C_0\) for the \(11\times7\) coefficient matrix in
+\eqref{eq:dual-contours}, the square period matrix in the row-cycle
+convention is
+\begin{equation}
+ \Pi=(P C_0)^T,\qquad \Pi^{(0)}=I_7.
+ \label{eq:rectangular-to-square}
+\end{equation}
+Thus the transport argument of Sec.~\ref{sec:differential-equations} gives
+the induced coaction \eqref{eq:matrix-coaction} on the normalized transported
+period algebra, conditional on the boundary coaction
+\eqref{eq:boundary-coaction}.
+
+\subsection{Discontinuities as cut contours}
+\label{sec:discontinuities}
+
+Let \(M_z^{\circlearrowright}\) denote clockwise analytic continuation
+around a branch point, with the stem fixed by the Feynman prescription.  We
+use
+\begin{equation}
+ \widehat{\Disc}_zF
+ =
+ \frac{(M_z^{\circlearrowright}-I)F}{2\pi\ii\eps}.
+ \label{eq:normalized-discontinuity}
+\end{equation}
+This normalization removes the first power of \(\eps\) generated by the
+monodromy of the canonical family.  It also makes the comparison with the
+normalized contours in \eqref{eq:contour-normalizations} immediate.
+Below, \(\widehat{\Disc}_z\gtilde_a\) is shorthand for applying the
+monodromy difference to the whole period column
+\(P_a=(\int_{\gtilde_a}\omega_i)_i\).
+
+For the convention \(D_i-\ii0\), the distribution identity
+\begin{equation}
+ \frac{1}{D_i-\ii0}-\frac{1}{D_i+\ii0}
+ =2\pi\ii\,\delta(D_i)
+ \label{eq:cutkosky-one-line}
+\end{equation}
+fixes both the orientation and sign of a cut
+\cite{Cutkosky:1960sp}.  A tadpole scales as
+\((m_i^2)^{-\eps}\), so the clockwise loop in
+\eqref{eq:normalized-discontinuity} obeys the exact identity
+\begin{equation}
+ \frac{e^{2\pi\ii\eps}-1}{2\pi\ii\eps}
+ =
+ e^{\pi\ii\eps}\frac{\sin(\pi\eps)}{\pi\eps}.
+ \label{eq:mass-phase-identity}
+\end{equation}
+The right-hand side is exactly the phase and sine factor in the one-line
+boundary.  The opposite orientation has instead
+\begin{equation}
+ \frac{e^{-2\pi\ii\eps}-1}{2\pi\ii\eps}
+ =
+ -e^{-\pi\ii\eps}\frac{\sin(\pi\eps)}{\pi\eps}.
+ \label{eq:mass-phase-opposite}
+\end{equation}
+It reverses the leading column and adds the opposite phase at higher orders.
+With the clockwise orientation, coefficient by coefficient in \(\eps\),
+\begin{equation}
+ \widehat{\Disc}_{m_1^2}\gtilde_{000}=\gtilde_{X00},
+ \qquad
+ \widehat{\Disc}_{m_2^2}\gtilde_{000}=\gtilde_{0X0},
+ \qquad
+ \widehat{\Disc}_{m_3^2}\gtilde_{000}=\gtilde_{00X}.
+ \label{eq:mass-discontinuity-cuts}
+\end{equation}
+
+For the physical three-particle discontinuity, the Cutkosky deltas carry
+the positive-energy restrictions appropriate to the chosen energy flow;
+we include those restrictions and the resulting orientation in
+\(\gamma_{\rm phys}\).  Three applications of
+\eqref{eq:cutkosky-one-line} then give
+\begin{equation}
+ \frac{(2\pi\ii)^3}{2\pi\ii\eps}\,\gamma_{\rm phys}
+ =
+ -4\,\frac{\pi^2}{\eps}\,\gamma_{\rm phys}.
+ \label{eq:triple-cut-factor}
+\end{equation}
+With \(\gtilde_{XXX_2}=\pi^2\gamma_{\rm phys}/\eps\), this fixes the
+all-order cycle identity
+\begin{equation}
+ \widehat{\Disc}_{p^2}^{\rm phys}\gtilde_{000}
+ =
+ -4\gtilde_{XXX_2}.
+ \label{eq:p-discontinuity-cut}
+\end{equation}
+
+We also evaluate the corresponding based lollipop directly, rather than
+replacing it by the local identity \eqref{eq:p-discontinuity-cut}.  The
+outgoing stem crosses all three
+pseudothresholds and the physical threshold on the upper rim; the returning
+stem changes only the physical-threshold rim.  Keeping every rim unchanged
+returns the uncut column with maximum residual
+\(6.42\times10^{-124}\).  The opposite-rim result is the conjugate of the
+local physical vanishing cycle by the stem, so before quotienting it need not
+equal the locally normalized \(XXX_2\) column.  Returning its difference to
+the equal-mass tangential point gives
+\begin{equation}
+ R_{\rm loop}
+ :=
+ \widehat\Disc_{p^2}^{\rm based}\gtilde_{000}
+ +4\gtilde_{XXX_2}
+ =
+ -6\pi\eps\,e_7+\order(\eps^2).
+ \label{eq:based-loop-residual}
+\end{equation}
+The complete coefficients of \(R_{\rm loop}\), including every endpoint
+logarithm, are reconstructed in the unequal-mass basis
+\(\mathcal U_w\) of \eqref{eq:pslq-maximal-four-bases}.  They are nonzero
+before quotienting but all have an overall \(\pi\) factor.  Hence
+\begin{equation}
+ [R_{\rm loop}]=0
+ \quad\text{in}\quad
+ \mathcal A/(\ii\pi\mathcal A)
+ \quad\text{through }\eps^4.
+ \label{eq:based-loop-quotient}
+\end{equation}
+Thus \eqref{eq:p-discontinuity-cut} is a local cycle identity, whereas
+\eqref{eq:based-loop-quotient} compares its conjugate at a common tangential
+base point.  The numerical transport starts from \(p^2=-10^4\) at spatial
+order 42; the first-omitted-power proxy is \((9/10^4)^{43}\).  The complete
+anchor--stem--loop chain reproduces the leading physical column with maximum
+residual \(2.79\times10^{-125}\).
+
+Combining the one-line identities with the first relation in
+\eqref{eq:cut-relations} gives
+\begin{equation}
+ \gtilde_{000}^{(0)}
+ =
+ \frac12\left(
+  \widehat\Disc_{m_1^2}^{(0)}
+ +\widehat\Disc_{m_2^2}^{(0)}
+ +\widehat\Disc_{m_3^2}^{(0)}
+ \right).
+ \label{eq:leading-discontinuity-relations}
+\end{equation}
+This identity has the coefficient-vector
+deformation constructed by \eqref{eq:relation-recursion}; with its fixed
+coefficients it nevertheless holds through \(\eps^4\) in the precise
+quotient \eqref{eq:mod-ipi-quotient}.  By the exact one-line identities, the
+same is true of the half-sum of the three single-mass discontinuities.
+
+We next consider a second monodromy after the physical \(p^2\)
+discontinuity, normalizing the first monodromy only.  The sequential
+based-loop column is
+\begin{equation}
+ \widehat\Disc_{b\leftarrow p^2}F
+ =
+ \frac{(M_b^{\circlearrowright}-I)
+       (M_{p^2}^{\circlearrowright}-I)F}
+      {2\pi\ii\eps}
+ =
+ (M_b^{\circlearrowright}-I)\widehat\Disc_{p^2}F,
+ \label{eq:sequential-discontinuity}
+\end{equation}
+where \(b\) is either of two pseudothresholds or \(m_1^2=0\).  Dividing by a
+second factor \(2\pi\ii\eps\) would define a different object and would shift
+all orders quoted below.
+
+We transported the physical \(XXX_2\) column to
+\((m_1,m_2,m_3)=(1,4/5,7/10)\), \(p^2=1/10\), performed the three second
+loops, returned each result to the regular equal-mass anchor, and decomposed
+it in a full-rank seven-period basis before taking the singular endpoint.
+The differential-equation transports retain terms through \(\eps^8\), so
+the discontinuity normalization and the Laurent canonical transformation
+still leave a complete coefficient table through \(\eps^4\).
+At the equal-mass tangential point the first material terms are
+\begin{align}
+ \widehat\Disc_{121/100\leftarrow p^2}
+   &=-2\ii\,e_7+\order(\eps),\nonumber\\
+ \widehat\Disc_{81/100\leftarrow p^2}
+   &=-2\ii\,e_7+\order(\eps),\nonumber\\
+ \widehat\Disc_{m_1^2=0\leftarrow p^2}
+   &=\eps\pi\,(0,0,0,6,36\ii,-12\ii,3)^T
+     +\order(\eps^2).
+ \label{eq:sequential-leading-columns}
+\end{align}
+At their first material orders, the displayed directions span a
+two-dimensional space: the pseudothreshold directions coincide, while the
+mass-loop direction is independent.  The latter already belongs to the full
+ideal \(\ii\pi\mathcal A\).
+
+Every real and imaginary coefficient of every power of the endpoint
+logarithm was reconstructed in the product-closed unequal-mass basis
+\(\mathcal U_w\) of \eqref{eq:pslq-maximal-four-bases}.  The primitive
+integer relation is required to agree at 90, 92, and 95 digits.  In the
+combined direct and sequential reconstruction there are 187 nonzero real
+reconstructions, and the least precise input retains 107.7 digits.  Setting
+\(\pi\) to zero only \emph{after} this exact reconstruction gives, through
+\(\eps^4\),
+\begin{equation}
+ \begin{aligned}
+ \left[\widehat\Disc_{121/100\leftarrow p^2}\right]
+ &=
+ \left[\widehat\Disc_{81/100\leftarrow p^2}\right]
+ =
+ A_4(\eps,L)e_4+A_7(\eps,L)e_7+\order(\eps^5),
+ \\
+ \left[\widehat\Disc_{m_1^2=0\leftarrow p^2}\right]
+ &=0 .
+ \end{aligned}
+ \label{eq:double-discontinuity-direction}
+\end{equation}
+Writing \(\ell_3=\log 3\), the two nonzero coefficient series are
+\begin{align}
+ A_4(\eps,L)
+={}&-2\ii\eps(L-2\ell_3)
+ -\ii\eps^2(L-4\ell_3)(L-2\ell_3)
+ \nonumber\\
+ &-\frac{\ii\eps^3}{3}
+ \left[
+  (L^2-7L\ell_3+13\ell_3^2)(L-2\ell_3)-48\zeta(3)
+ \right]
+ \nonumber\\
+ &-\frac{\ii\eps^4}{12}
+ \left[
+ L^4-12L^3\ell_3+54L^2\ell_3^2+80\ell_3^4
+ +704\ell_3\zeta(3)
+ -4L(27\ell_3^3+64\zeta(3))
+ \right],
+ \label{eq:double-discontinuity-A4}\\
+ A_7(\eps,L)
+={}&-2\ii-\ii\eps(L-4\ell_3)
+ -\frac{\ii\eps^2}{2}
+  (L^2-6L\ell_3+10\ell_3^2)
+ \nonumber\\
+ &-\frac{\ii\eps^3}{6}
+ \left[
+  (L-4\ell_3)(L^2-5L\ell_3+7\ell_3^2)-80\zeta(3)
+ \right]
+ \nonumber\\
+ &-\frac{\ii\eps^4}{24}
+ \left[
+ L^4-12L^3\ell_3+54L^2\ell_3^2+82\ell_3^4
+ +832\ell_3\zeta(3)
+ -4L(27\ell_3^3+64\zeta(3))
+ \right].
+ \label{eq:double-discontinuity-A7}
+\end{align}
+Here \([\,\cdot\,]\) denotes the class in
+\(\overline{\mathcal A}=\mathcal A/(\ii\pi\mathcal A)\).  In particular,
+the quotient permits \(\ii\pi\) times \emph{any} admissible basis element,
+not only a scalar multiple of \(\ii\pi\).  Equation
+\eqref{eq:double-discontinuity-direction} is a coefficientwise
+\(\eps^4\) assertion, rather than a leading-order inference.  The
+higher-order \(e_4\) terms in \eqref{eq:double-discontinuity-A4} show
+explicitly why extrapolating the leading \(e_7\) direction would be
+incorrect.  This result is not needed to construct the dual basis or the
+coaction.
+
+Finally, discontinuities act on the first tensor factor of the coaction,
+\begin{equation}
+ \Delta\!\left(\widehat\Disc_z F\right)
+ =
+ (\widehat\Disc_z\otimes\operatorname{id})\,\Delta F.
+ \label{eq:discontinuity-coaction}
+\end{equation}
+Here the factor \(1/(2\pi\ii\eps)\) is part of the scalar normalization of
+the discontinuity operator; the usual unnormalized compatibility is simply
+rescaled on both sides.
+Equations \eqref{eq:mass-discontinuity-cuts} and
+\eqref{eq:p-discontinuity-cut} thus identify the corresponding first-factor
+operations directly with columns of the transported period matrix.
+
+\subsection{Comparison with the one-loop cut algebra}
+\label{sec:one-loop-comparison}
+
+At one loop, let \(\mathcal C_CJ_G\) denote the cut of the propagators in
+the subset \(C\subseteq E_G\).  The compactified one-loop geometry gives the
+all-order homology relation
+\begin{equation}
+ \sum_{e\in E_G}\mathcal C_eJ_G
+ +\sum_{\substack{e,f\in E_G\\e<f}}\mathcal C_{ef}J_G
+ =-\eps J_G
+ \pmod{\ii\pi}
+ \label{eq:one-loop-single-double}
+\end{equation}
+and the dual contour associated with \(C\) is
+\begin{equation}
+ \gamma_C=\Gamma_C+a_C\sum_{e\in E_G\setminus C}\Gamma_{C\cup\{e\}},
+ \qquad
+ a_C=\begin{cases}
+ \frac12,& |C|\text{ odd},\\
+ 0,& |C|\text{ even}.
+ \end{cases}
+ \label{eq:one-loop-contour-deformation}
+\end{equation}
+These formulas underlie the one-loop diagrammatic coaction
+\cite{Abreu:2017ptx,Abreu:2017jhep}.  They accompany two further facts:
+\begin{equation}
+ \Disc_CJ_G=-N_C\mathcal C_CJ_G\pmod{\ii\pi},
+ \qquad
+ \Disc_{C,C'}\Disc_CJ_G\ \propto\
+ \Disc_{C\cup C'}J_G,
+ \label{eq:one-loop-disc-laws}
+\end{equation}
+where the second relation concerns successive first-type Landau
+singularities labelled by disjoint propagator subsets.  The coaction
+compatibility is \(\Delta\Disc=(\Disc\otimes\mathrm{id})\Delta\).
+
+The single--double-cut identity \eqref{eq:one-loop-single-double} is specific
+to one-loop homology; no universal multiloop analogue is presently known
+\cite{Abreu:2021coaction}.  After the finite normalizations in
+\eqref{eq:contour-normalizations}, the sunrise nullspace is already exhausted
+by \eqref{eq:cut-relations}: the uncut column is related to the three
+one-line cuts, while the two-line cuts obey separate relations involving a
+maximal cut.  There is no additional single--double-cut combination and
+hence no literal continuation of the one-loop identity in this period
+matrix.
+
+A useful comparison is the one-mass two-loop sunset of
+Ref.~\cite{Abreu:2021coaction}.  In the notation and normalization of
+Eqs.~(4.19)--(4.21) of that reference, its two maximal cycles satisfy
+\begin{align}
+ S^{(i)}
+ &=\mathcal C_{123}^{(1)}S^{(i)}
+  +\mathcal C_{123}^{(2)}S^{(i)}\pmod{\ii\pi},\nonumber\\
+ \mathcal C_3S^{(i)}
+ &=\mathcal C_{123}^{(1)}S^{(i)}
+  -\mathcal C_{123}^{(2)}S^{(i)}\pmod{\ii\pi},\nonumber\\
+ \Disc_{m^2}S^{(i)}
+ &\sim2\eps\bigl(\mathcal C_{123}^{(1)}-
+                 \mathcal C_{123}^{(2)}\bigr)S^{(i)},
+ &
+ \Disc_{p^2}S^{(i)}
+ &\sim-4\eps\mathcal C_{123}^{(1)}S^{(i)}.
+ \label{eq:one-mass-sunset-relations}
+\end{align}
+There \(\sim\) leaves the overall normalization of \(\Disc\) unspecified.
+With the normalized operator \eqref{eq:normalized-discontinuity}, the factor
+of \(\eps\) is removed and the relative coefficient \(-4\) agrees with
+\eqref{eq:p-discontinuity-cut}.  The physical sunrise cut crosses all three
+parallel edges, as required to disconnect the graph.
+
+The two-term spanning relation in
+\eqref{eq:one-mass-sunset-relations} does not extend to the complete
+three-mass family.  Let \(\rho_{\rm sub}\) project a period column onto the
+first three, subtopology, rows of \eqref{eq:leading-period-matrix}.  Then
+\begin{equation}
+ \begin{aligned}
+ \rho_{\rm sub}P_{XXX_j}^{(0)}&=0\quad(j=1,\ldots,4),\\
+ \rho_{\rm sub}P_{000}^{(0)}&=(1,1,1)^T,\\
+ \det\!\left(\rho_{\rm sub}
+ [P_{X00}^{(0)},P_{0X0}^{(0)},P_{00X}^{(0)}]\right)&=-2.
+ \end{aligned}
+ \label{eq:maximal-subtopology-obstruction}
+\end{equation}
+Consequently neither the uncut column nor the three independent mass cuts
+can be expressed solely through maximal cuts in the full seven-master
+space.  This obstruction is invariant under sector-preserving, or
+sector-triangular, changes of master basis: a maximal cut cannot acquire a
+missing subtopology component.
+
+After projection onto the four top-sector rows, the maximal-cut block is
+invertible, so a decomposition of every projected one-line column is
+automatic at each fixed order.  For example, at leading order,
+\begin{equation}
+ \rho_{\rm top}P_{X00}^{(0)}
+=\rho_{\rm top}\left(
+   \tfrac13P_{XXX_2}^{(0)}-P_{XXX_3}^{(0)}-P_{XXX_4}^{(0)}\right).
+ \label{eq:top-sector-one-line-leading}
+\end{equation}
+This is a projected period-vector identity, not a contour or homology
+relation.  There is therefore no reason for its fixed coefficients to
+persist away from \(\eps=0\).  Indeed, the order-\(\eps\) residual of
+\eqref{eq:top-sector-one-line-leading} in
+\(\mathcal A/(\ii\pi\mathcal A)\) is
+\begin{equation}
+ \left(
+ \tfrac{\ii}{4}\log5,\ \log5-L,\ -L,\
+ \tfrac{\ii}{8}\log5
+ \right)^T.
+ \label{eq:top-sector-epsilon-one-residual}
+\end{equation}
+The other two fixed leading decompositions also have order-one residuals:
+at \(L=0\), the largest components of the three residuals have magnitudes
+\(\log5,\log5,2\log5\).  The raw transported coefficients reproduce these
+exact residuals to \(1.41\times10^{-84}\), so their nonvanishing is not a
+precision or integer-relation artifact.  Formal coefficient series do
+reproduce the projected columns through \(\eps^4\), but these
+period-valued coefficients do not define fixed topological cycles.
+
+Finally, the union law in \eqref{eq:one-loop-disc-laws} does not apply to
+the sequential monodromies in
+\eqref{eq:sequential-discontinuity}.  The physical sunrise cut has already
+put all three propagators on shell, and the subsequent loop surrounds a
+different pseudothreshold of the same elliptic top sector rather than adding
+a disjoint set of cut propagators.  Equations
+\eqref{eq:double-discontinuity-direction}--
+\eqref{eq:double-discontinuity-A7} show the resulting multiloop behaviour:
+the two pseudothreshold classes agree, but their common class develops an
+\(e_4\) component and is not confined to the leading \(e_7\) direction.
+
+\subsection{Higher orders and formal coefficient vectors}
+\label{sec:higher-orders}
+
+The leading relations and dual cycles determine the period pairing.  Its
+normalization and relations can also be checked without truncating to leading
+order.  Write the transported rectangular matrix at the tangential endpoint
+as
+\begin{equation}
+ P(\eps,L)=\sum_{n=0}^4\eps^nP_n(L)+\order(\eps^5),
+ \qquad L=\log p^2 .
+ \label{eq:epsilon-period-matrix}
+\end{equation}
+Let \(C_0\) be the \(11\times7\) coefficient matrix in
+\eqref{eq:dual-contours}, so \(P_0C_0=I_7\).  The nullspace ambiguity at every
+higher order is fixed by the recursion
+\begin{equation}
+ C_n=-C_0\sum_{r=1}^nP_r(0)C_{n-r},
+ \qquad
+ C(\eps)=\sum_{n=0}^4\eps^nC_n .
+ \label{eq:dual-recursion}
+\end{equation}
+The entries of \(C_n\) lie in the field generated by the boundary periods;
+they include \(\pi\), logarithms and higher constants.  Thus \(C(\eps)\) is
+a formal right-inverse coefficient matrix, not an \(\eps\)-dependent
+topological contour.  Genuine dual cycles refer to the constant combinations
+\(C_0\).
+It follows directly that
+\begin{equation}
+ P(\eps,0)C(\eps)=I_7+\order(\eps^5).
+ \label{eq:epsilon-duality}
+\end{equation}
+Similarly, collect the four leading relations
+\eqref{eq:cut-relations} as the columns of an \(11\times4\) matrix \(R_0\).
+The recursion
+\begin{equation}
+ R_n=-C_0\sum_{r=1}^nP_r(0)R_{n-r}
+ \label{eq:relation-recursion}
+\end{equation}
+constructs their unique deformation in the chosen complement.  Substitution
+into the complete Frobenius polynomial verifies
+\begin{equation}
+P(\eps,L)R(\eps)=\order(\eps^5),
+\label{eq:epsilon-relations}
+\end{equation}
+including every power of \(L\).  This gives literal zero by deforming the
+coefficient vectors.  It complements the distinct statement proved after
+\eqref{eq:mod-ipi-quotient}: with the fixed leading vectors, all four
+residuals vanish in \(\mathcal A/(\ii\pi\mathcal A)\) through \(\eps^4\).
+These residual checks test matrix normalization and relations; they do not
+constitute a numerical coproduct calculation.  The coaction statement is the
+induced algebraic coaction obtained from
+\eqref{eq:boundary-coaction}--\eqref{eq:matrix-coaction}, conditional on the
+boundary coaction.
+
+The first ten columns in \eqref{eq:epsilon-period-matrix} are computed with
+320-digit working precision and stored to 100 digits; they retain at least
+\(99.6\) digits in every material coefficient.  The independently transported
+\(XXX_4\) column is computed with 400-digit working precision, stored to 130
+digits, and retains at least \(129.6\) tracked digits.  Its leading midpoint
+agrees with the exact target to \(1.93\times10^{-109}\).  For an independent
+recognition test, PSLQ is applied separately to real and imaginary parts.
+The coefficient of \(L^\ell\) at order \(\eps^n\) is reconstructed in a
+weight-\(n-\ell\) ansatz generated through weight four by
+\begin{equation}
+\begin{aligned}
+\mathcal B_1={}&
+ \{\log 2,\log 3,\log 5,\log 7,\ii\pi\},\\
+\mathcal B_2={}&
+ \{\pi^2,\Li_2(\xi_3),\pi\log 3,\log^2 3\},\\
+\mathcal B_3={}&
+ \{\zeta(3),\pi^3,\pi\log^2 3,\Li_3(\pm\ii\sqrt3),
+   \pi^2\log 3,\pi\Li_2(\xi_3),\log^3 3\},\\
+\mathcal B_4={}&
+ \{\pi^4,\pi^3\log 3,\pi\log^3 3,\pi^2\Li_2(\xi_3),
+   \Li_4(\pm\ii\sqrt3),\Li_4(\xi_3),\pi\zeta(3),\\
+&\hspace{17mm}
+   \pi^2\log^2 3,\pi\Li_3(\pm\ii\sqrt3),
+   \log^4 3,\log 3\,\zeta(3)\},
+\end{aligned}
+\label{eq:pslq-bases}
+\end{equation}
+where \(\xi_3=e^{2\pi\ii/3}\).
+Low-height linear dependencies are removed before running PSLQ.  For the
+independent unequal-mass column, the appropriate product-closed real basis is
+more economical.  With
+\(\mathcal G=\{\pi,\log 3,\log 5\}\), it is
+\begin{equation}
+\begin{aligned}
+ \mathcal U_0&=\{1\},&
+ \mathcal U_1&=\mathcal G,&
+ \mathcal U_2&=\operatorname{Sym}^2\mathcal G,\\
+ \mathcal U_3&=\operatorname{Sym}^3\mathcal G\cup\{\zeta(3)\},&
+ \mathcal U_4&=\operatorname{Sym}^4\mathcal G\cup\zeta(3)\mathcal G .
+\end{aligned}
+ \label{eq:pslq-maximal-four-bases}
+\end{equation}
+Its dimensions are \(1,3,6,11,18\).  The bases in
+\eqref{eq:pslq-bases} and \eqref{eq:pslq-maximal-four-bases} reconstruct the
+499 nonzero real components through \(\eps^4\).  For \(XXX_4\), each
+primitive integer-relation vector agrees at 104, 106, and 108 input digits;
+the certified digits at weights zero through four are
+\(97,97,98,97,95\).
+By \eqref{eq:mass-discontinuity-cuts} and
+\eqref{eq:p-discontinuity-cut}, the three single-mass discontinuities and the
+physical Cutkosky \(p^2\) discontinuity inherit these same coefficient tables
+and precision through \(\eps^4\).
+
+\section{Numerical accuracy and ancillary data}
+\label{sec:validation}
+
+The exact differential equation satisfies homogeneity, the equal-mass
+reduction, and all flatness conditions.  The uncut, one-line, two-line, and
+first three maximal boundaries reduce to Gamma and beta functions.  For the
+fourth maximal contour, direct integration in the common convergence strip
+agrees with the endpoint-subtracted representation to
+\(1.48\times10^{-98}\), while the independent 360- and 400-digit
+quadratures agree to \(1.09\times10^{-353}\).
+
+The first ten transported columns retain at least 99.6 digits of tracked
+precision and their leading matrix agrees with
+\eqref{eq:leading-period-matrix} to \(2.58\times10^{-85}\).  The independent
+\(XXX_4\) column retains at least 129.6 tracked digits and agrees with its
+exact leading target to \(1.93\times10^{-109}\).  Every reported integer
+relation is stable under repeated PSLQ runs at increasing input precision.
+Through \(\eps^4\), the deformed-relation and duality residuals are
+\(8.51\times10^{-84}\) and \(4.57\times10^{-85}\), respectively.  The
+same-rim based loop returns the uncut column to
+\(6.42\times10^{-124}\), while the opposite-rim physical column has leading
+residual \(2.79\times10^{-125}\).
+
+The ancillary files contain the exact connection matrices, boundary tables,
+transported series, reconstruction data, and Wolfram-language assertion
+scripts, together with their transport and source parameters.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+The aim of this work was to organize the unequal-mass sunrise and its cuts
+into a diagrammatic coaction.  The useful cuts are defined near different
+singular points, so they cannot be compared directly.  We derive their
+boundary values and transport all eleven contours to the same equal-mass
+point.  Only seven transported columns are independent.  Four relations
+remove the redundancy, and seven contour combinations are dual to the seven
+master integrands at leading order.  Assuming the standard coaction at the
+boundary, the differential equation transports this pairing and yields the
+induced coaction.
+
+The transport also identifies the cuts physically.  Each internal-mass
+discontinuity is the corresponding one-line cut, while the momentum-channel
+discontinuity is \(-4\) times the physical three-particle cut; these
+statements are verified through \(\eps^4\).  It also marks the limit of the
+one-loop analogy.  The universal one-loop relation between the uncut integral
+and its single and double cuts fails because the sunrise contains simpler
+integrals with one propagator removed, which maximal cuts cannot reproduce.
+Relations seen only after discarding these simpler integrals at leading order
+are not contour identities and their coefficients need not persist.  Thus
+boundary transport provides the required cut basis, but its pairing must be
+learned from the transported periods rather than copied from one-loop
+formulas.
+
+\enlargethispage{2\baselineskip}
+\begin{thebibliography}{9}
+\scriptsize
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+
+\bibitem{Abreu:2017ptx}
+S.~Abreu, R.~Britto, C.~Duhr, and E.~Gardi,
+\emph{Cuts from residues: the one-loop case},
+JHEP \textbf{06} (2017) 114,
+\href{https://arxiv.org/abs/1702.03163}{arXiv:1702.03163}.
+
+\bibitem{Abreu:2017enx}
+S.~Abreu, R.~Britto, C.~Duhr, and E.~Gardi,
+\emph{The algebraic structure of cut Feynman integrals and the diagrammatic
+coaction},
+Phys.\ Rev.\ Lett.\ \textbf{119} (2017) 051601,
+\href{https://arxiv.org/abs/1703.05064}{arXiv:1703.05064}.
+
+\bibitem{Abreu:2017jhep}
+S.~Abreu, R.~Britto, C.~Duhr, and E.~Gardi,
+\emph{Diagrammatic Hopf algebra of cut Feynman integrals: the one-loop
+case},
+JHEP \textbf{12} (2017) 090,
+\href{https://arxiv.org/abs/1704.07931}{arXiv:1704.07931}.
+
+\bibitem{Abreu:2021coaction}
+S.~Abreu, R.~Britto, C.~Duhr, E.~Gardi, and J.~Matthew,
+\emph{The diagrammatic coaction beyond one loop},
+JHEP \textbf{10} (2021) 131,
+\href{https://arxiv.org/abs/2106.01280}{arXiv:2106.01280}.
+
+\bibitem{Bogner:2019lfa}
+C.~Bogner, S.~M\"uller-Stach, and S.~Weinzierl,
+\emph{The unequal mass sunrise integral expressed through iterated integrals
+on \(\overline{\mathcal M}_{1,3}\)},
+Nucl.\ Phys.\ B \textbf{954} (2020) 114991,
+\href{https://arxiv.org/abs/1907.01251}{arXiv:1907.01251}.
+
+\bibitem{Hidding:2021bpa}
+M.~Hidding,
+\emph{DiffExp, a Mathematica package for computing Feynman integrals in
+terms of one-dimensional series expansions},
+Comput.\ Phys.\ Commun.\ \textbf{269} (2021) 108125,
+\href{https://arxiv.org/abs/2006.05510}{arXiv:2006.05510}.
+
+\bibitem{Cutkosky:1960sp}
+R.~E.~Cutkosky,
+\emph{Singularities and discontinuities of Feynman amplitudes},
+J.\ Math.\ Phys.\ \textbf{1} (1960) 429--433.
+
+\end{thebibliography}
+
+\end{document}

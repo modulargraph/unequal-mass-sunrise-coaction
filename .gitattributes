@@ -1,0 +1,2 @@
+output/**/*.wl whitespace=-trailing-space
+*.pdf binary
