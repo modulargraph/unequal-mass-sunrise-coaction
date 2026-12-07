@@ -1,6 +1,8 @@
 .DS_Store
 tmp/
 *.mx
+.venv/
+__pycache__/
 
 output/pdf/main.aux
 output/pdf/main.log
@@ -8,11 +10,11 @@ output/pdf/main.out
 output/pdf/main.pdf
 output/pdf/main.toc
 
+output/cache*/
+output/de/
+
 output/fire/unequal_sunrise/*.config
 output/fire/unequal_sunrise/*.m
 output/fire/unequal_sunrise/*.start
 output/fire/unequal_sunrise/*.tables
 output/fire/unequal_sunrise/*stdout.log
-
-output/transport/*cache*.wl
-output/transport/.*.tmp-*

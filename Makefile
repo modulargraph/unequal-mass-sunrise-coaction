@@ -1,18 +1,11 @@
-.PHONY: all paper render verify verify-results verify-new-claims verify-symbolic \
-	boundary diffexp2 polylog-comparison reproduce-periods reproduce-monodromies \
-	reproduce differential-equation clean-tex
+.PHONY: all paper render diffexp python boundary samples periods discontinuities \
+	relations baikov boundary-conditions check differential-equation
 
 PDF_DIR := output/pdf
 FINAL_PDF := $(PDF_DIR)/unequal_mass_sunrise_coaction.pdf
-RENDER_DIR := tmp/pdf-pages
-WOLFRAM_KERNEL ?= $(shell ./tools/find-wolfram-kernel.sh)
-PYTHON ?= python3
-DE2_CPP_THREADS ?= 2
-WOLFRAM := "$(WOLFRAM_KERNEL)" -noinit -script
-WOLFRAM_INSTALL_DIR ?= $(shell dirname "$$(dirname "$(WOLFRAM_KERNEL)")")
-DIFFEXP2_DIR := vendor/diffexp_refactored
-DIFFEXP2_BUILD_DIR := $(DIFFEXP2_DIR)/build
-DIFFEXP2_LIBRARY := $(DIFFEXP2_BUILD_DIR)/cpp/diffexp2_librarylink.dylib
+DIFFEXP_DIR := vendor/diffexp_refactored
+DIFFEXP := $(DIFFEXP_DIR)/build/diffexp
+PYTHON := .venv/bin/python
 
 all: paper
 
@@ -20,46 +13,29 @@ paper: $(FINAL_PDF)
 
 $(FINAL_PDF): main.tex
 	mkdir -p $(PDF_DIR)
-	tectonic main.tex --outdir $(PDF_DIR) --keep-logs --keep-intermediates
+	tectonic main.tex --outdir $(PDF_DIR) --keep-logs
 	cp $(PDF_DIR)/main.pdf $(FINAL_PDF)
 
 render: $(FINAL_PDF)
-	mkdir -p $(RENDER_DIR)
-	pdftoppm -png -r 140 $(FINAL_PDF) $(RENDER_DIR)/page
+	mkdir -p tmp/pdf-pages
+	pdftoppm -png -r 140 $(FINAL_PDF) tmp/pdf-pages/page
 
-verify: verify-results verify-new-claims verify-symbolic
+# DiffExp 2.2 (C++; needs cmake, ninja, FLINT and Boost)
+diffexp: $(DIFFEXP)
 
-verify-results:
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	$(WOLFRAM) derivations/verify_saved_results.wls
+$(DIFFEXP):
+	cmake -S $(DIFFEXP_DIR) -B $(DIFFEXP_DIR)/build -G Ninja \
+		-DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+	cmake --build $(DIFFEXP_DIR)/build -j4
 
-verify-new-claims:
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	$(WOLFRAM) derivations/verify_unequal_de.wls
-	$(WOLFRAM) derivations/verify_sectorwise_deformation.wls
-	$(WOLFRAM) derivations/verify_one_loop_deformation.wls
-	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls
+python: $(PYTHON)
 
-diffexp2: $(DIFFEXP2_LIBRARY)
+$(PYTHON):
+	python3 -m venv .venv
+	.venv/bin/pip install -q mpmath
 
-$(DIFFEXP2_LIBRARY):
-	cmake -S $(DIFFEXP2_DIR) -B $(DIFFEXP2_BUILD_DIR) -G Ninja \
-		-DCMAKE_BUILD_TYPE=Release \
-		-DCMAKE_OSX_ARCHITECTURES=arm64 \
-		-DWOLFRAM_INSTALL_DIR="$(WOLFRAM_INSTALL_DIR)"
-	cmake --build $(DIFFEXP2_BUILD_DIR) -j4
-
-verify-symbolic: diffexp2
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	$(WOLFRAM) derivations/verify_boundaries.wls
-	$(WOLFRAM) derivations/verify_unequal_de.wls
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/verify_branch_prescription.wls
-
-polylog-comparison:
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls
-
-boundary:
+# numerical boundary values for the fourth maximal-cut contour
+boundary: python
 	$(PYTHON) derivations/maximal_four_boundary_mpmath.py \
 		--digits 360 --reported-digits 320 \
 		--json-output output/verification/maximal_four_boundary_360.json
@@ -69,41 +45,29 @@ boundary:
 		--comparison-json output/verification/maximal_four_boundary_360.json \
 		--boundary-output output/boundaries/maximal_four_boundary.wl
 
-reproduce-periods: diffexp2 boundary
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/transport_period_matrix.wls
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/transport_maximal_four.wls
-	$(WOLFRAM) derivations/reconstruct_period_constants.wls
-	$(WOLFRAM) derivations/verify_period_coaction.wls
-	$(WOLFRAM) derivations/verify_sectorwise_deformation.wls
-	$(WOLFRAM) derivations/verify_one_loop_deformation.wls
-	$(WOLFRAM) derivations/verify_discontinuity_cut_relations.wls
-	$(WOLFRAM) derivations/verify_one_loop_comparison.wls
-	$(WOLFRAM) derivations/verify_polylog_sunset_comparison.wls
+samples: diffexp python
+	$(PYTHON) derivations/check_samples.py
 
-reproduce-monodromies: diffexp2
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	SUNRISE_MONODROMY_PRECISION=400 \
-	SUNRISE_MONODROMY_EPS_ORDER=8 \
-	SUNRISE_MONODROMY_DELTA_EXPONENT=150 \
-	SUNRISE_MONODROMY_EXPANSION_ORDER=210 \
-	SUNRISE_MONODROMY_SPATIAL_ORDER=42 \
-	SUNRISE_MONODROMY_LARGE_X=10000 \
-	SUNRISE_MONODROMY_REQUIRED_DIGITS=100 \
-	SUNRISE_MONODROMY_RUN_CONTROL=1 \
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) \
-	$(WOLFRAM) derivations/transport_path_discontinuities.wls
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/refine_direct_physical_return.wls
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/build_regular_period_basis.wls
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/transport_sequential_discontinuities.wls
-	DE2_CPP_THREADS=$(DE2_CPP_THREADS) $(WOLFRAM) derivations/verify_transported_discontinuity_quotient.wls
+baikov: diffexp python
+	$(PYTHON) derivations/check_baikov.py
 
-reproduce: verify-symbolic reproduce-periods reproduce-monodromies paper verify-results
+boundary-conditions: diffexp python
+	$(PYTHON) derivations/check_boundary_conditions.py
 
+periods: diffexp python
+	$(PYTHON) derivations/compute_periods.py
+
+discontinuities: diffexp python
+	$(PYTHON) derivations/compute_discontinuities.py
+
+relations: python
+	$(PYTHON) derivations/check_relations.py
+
+# Everything in the paper, from the boundary conditions (a few minutes).
+# Transports are cached in output/cache; set SUNRISE_CACHE_DIR to an empty
+# directory to recompute everything.
+check: samples baikov boundary-conditions periods discontinuities relations
+
+# optional: regenerate the differential equations (needs Mathematica and FIRE 7)
 differential-equation:
-	@test -n "$(WOLFRAM_KERNEL)" || (echo "No Wolfram kernel found"; exit 2)
-	$(WOLFRAM) derivations/generate_unequal_de.wls
-
-clean-tex:
-	rm -f $(PDF_DIR)/main.aux $(PDF_DIR)/main.log $(PDF_DIR)/main.out
-	rm -f $(PDF_DIR)/main.pdf $(PDF_DIR)/main.toc
+	"$$(./tools/find-wolfram-kernel.sh)" -noinit -script derivations/generate_unequal_de.wls

@@ -1,111 +1,104 @@
-# Boundary transport and a diagrammatic coaction for the unequal-mass sunrise family
+# Notes on the diagrammatic coaction of the unequal-mass sunrise family
 
-Current manuscript version: **Draft 1.1 (1 August 2026)**.
+Current manuscript version: **Draft 2.1 (7 December 2026)**, on the branch
+`notes-version`.
 
-This repository contains the paper source and the computations supporting
-eleven uncut and cut boundary conditions, their high-precision transport to
-a common equal-mass point, the resulting sectorwise contour deformation and
-induced coaction, and cut/discontinuity relations through \(\epsilon^4\).
-
-The computational record is self-contained. The Wolfram Language files in
-[`derivations/`](derivations/) provide reproducible implementations of the
-calculation.
+This version follows the original March 2021 notes: boundary conditions for
+the uncut sunrise and its cuts, their transport to the point p² → 0 with
+equal masses, the leading-order period matrix, the relations between cuts,
+the contours dual to the canonical integrands, and the comparison of cuts
+with discontinuities.  The previous manuscript (Draft 1.1, with the
+sector-by-sector contour deformation, the one-loop comparison and the
+polylogarithmic sunset checks) is on the branch `main`.
 
 ## Contents
 
-- [`main.tex`](main.tex): paper source.
-- [`output/pdf/unequal_mass_sunrise_coaction.pdf`](output/pdf/unequal_mass_sunrise_coaction.pdf): compiled paper.
-- [`derivations/`](derivations/): symbolic checks, high-precision boundary
-  evaluation, DiffExp2 transports, PSLQ reconstruction, and coaction checks.
-- [`output/fire/unequal_sunrise/unequal_sunrise_de.wl`](output/fire/unequal_sunrise/unequal_sunrise_de.wl): exact unequal-mass differential system.
-- [`output/boundaries/`](output/boundaries/): independently computed maximal
-  boundary data.
-- [`output/transport/`](output/transport/): high-precision transported periods
-  and monodromies.
-- [`output/verification/`](output/verification/): reconstructed constants and
-  verification artifacts.
-- [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md): execution order, precision
-  settings, and output map.
-- [`vendor/diffexp_refactored`](vendor/diffexp_refactored): DiffExp2, pinned as
-  a Git submodule.
+- [`main.tex`](main.tex), [`output/pdf/unequal_mass_sunrise_coaction.pdf`](output/pdf/unequal_mass_sunrise_coaction.pdf): the paper.
+- [`derivations/`](derivations/): the calculation, in Python, driving the
+  DiffExp 2.2 command-line program.  No Mathematica is needed.
+- [`output/fire/unequal_sunrise/unequal_sunrise_de.wl`](output/fire/unequal_sunrise/unequal_sunrise_de.wl):
+  the differential equations (from IBP reduction).
+- [`output/boundaries/maximal_four_boundary.wl`](output/boundaries/maximal_four_boundary.wl):
+  numerical boundary values for the fourth maximal-cut contour (330 digits).
+- [`output/results/period_columns.json`](output/results/period_columns.json):
+  all cuts and discontinuities of the seven canonical integrals at the
+  boundary point, as ε-expansions with 110 digits.
+- [`output/results/relations.txt`](output/results/relations.txt): output of
+  the relation checks.
+- [`vendor/diffexp_refactored`](vendor/diffexp_refactored): DiffExp 2.2.1,
+  as a Git submodule.
 
-## Quick start
+## Reproduce
 
-Clone with the submodule and verify the committed results:
+Requirements: a C++20 compiler, CMake, Ninja, FLINT ≥ 3.4 and Boost (for
+DiffExp), Python 3 with `mpmath`, and `tectonic` for the paper.
 
 ```sh
 git clone --recurse-submodules https://github.com/modulargraph/unequal-mass-sunrise-coaction.git
 cd unequal-mass-sunrise-coaction
-make verify-results
+make check
 make paper
 ```
 
-The result verifier loads the committed Wolfram artifacts, checks their
-precision and residual thresholds, and confirms every recorded assertion.
-It does not repeat the expensive transports.
+`make check` builds DiffExp, creates a Python environment and runs, in a few
+minutes:
 
-## Requirements
+| Target | Script | What it does |
+|---|---|---|
+| `samples` | `check_samples.py` | transports the boundary conditions to generic points and compares with the values of the 2021 notes |
+| `baikov` | `check_baikov.py` | compares maximal cuts with a direct integration of the Baikov representation |
+| `boundary-conditions` | `check_boundary_conditions.py` | compares the uncut integral, the two-propagator cut and the third maximal cut with direct numerical integration |
+| `periods` | `compute_periods.py` | transports the eleven contours to the boundary point |
+| `discontinuities` | `compute_discontinuities.py` | mass and p² discontinuities of the uncut integral, and the iterated ones |
+| `relations` | `check_relations.py` | leading period matrix, relations, dual contours, exact identities, and the relations modulo iπ through ε⁴ (PSLQ) |
 
-- Mathematica 15 or Wolfram Engine 14
-- Python 3 with `mpmath`
-- CMake, Ninja, FLINT, Boost, and a C++20 compiler for DiffExp2's recurrence
-  backend
-- `tectonic` to compile the paper
-- Poppler's `pdftoppm` for rendered-page checks
+Transports are cached in `output/cache/`.  To recompute everything, point
+`SUNRISE_CACHE_DIR` to an empty directory.  `make boundary` recomputes the
+numerical boundary values of the fourth contour (not needed otherwise).
 
-The Makefile uses [`tools/find-wolfram-kernel.sh`](tools/find-wolfram-kernel.sh)
-to choose the less busy installed kernel. To select one explicitly:
+## How the calculation is organised
 
-```sh
-make verify-results \
-  WOLFRAM_KERNEL="/Applications/Wolfram.app/Contents/MacOS/WolframKernel"
-```
+- `derivations/py/de_system.py` reads the differential equations and writes
+  them in the basis (S211, S121, S112, (1+2ε)S111, εS110, εS101, εS011), in
+  which they are linear in ε.
+- `derivations/py/diffexp.py` builds requests for `diffexp transport`
+  (paths, boundary values, asymptotic boundary conditions).
+- `derivations/py/sunrise.py` contains the boundary conditions of the paper
+  and the path of each contour to p² = 1/10, m² = 1.
+- `derivations/py/boundary_point.py` extracts the value at the boundary
+  point and converts to the canonical basis.
+- `derivations/py/epsseries.py` is a small Laurent-series class in ε.
 
-The exact differential equation is committed, so FIRE 7 is not needed for
-the standard reproduction. Set `FIRE7_ROOT` and run `make
-differential-equation` only if the IBP derivation itself should be repeated.
+## Differences from the March 2021 notes
 
-Build the pinned DiffExp2 backend once before running a transport:
+The paper does not list these; they are recorded here.
 
-```sh
-make diffexp2
-```
+- Two-propagator cut: the signs of S211, S121 and S111 in the boundary
+  condition are opposite to those written in the notes.  The signs used
+  here follow from the Baikov representation, agree with direct numerical
+  integration, and are the ones the 2021 notebook actually used.
+- Third maximal-cut contour: the phase e^{2πiε} written in the notes is
+  kept (the 2021 notebook had dropped it).  It follows from taking both
+  Baikov polynomials on the same branch as for the fourth contour, and is
+  confirmed by direct numerical integration.
+- Canonical basis: B2 is ε²S011 (the notes listed ε²S110 twice).
+- The uncut contour is not rescaled by 1/ε.
+- p² discontinuity: it is the same for equal and for slightly different
+  masses (the notes had a factor 1/3 for different masses), and the scaling
+  relation M_{m²} M_{p²} F = e^{-4πiε} F holds.
+- Loop orientation: Disc = (F − continued F)/(2πiε) with counterclockwise
+  loops.  With these the mass discontinuity equals the one-propagator cut at
+  every order in ε; the clockwise loops of the 2021 notebook agree only at
+  ε⁰.
+- New: the two-propagator cut is an iterated discontinuity in two masses,
+  and the p² discontinuity is −4 times the second maximal cut continued
+  without encircling p² = 0.  The period matrix keeps the continuation of
+  the notes (entry +3i/4).
+- The collaborator's section of the notes is not included.
 
-The transport targets depend on this target and will build it automatically
-when needed. On Apple Silicon the Makefile uses the installation selected by
-`WOLFRAM_KERNEL` for the LibraryLink headers.
+## Citation
 
-## Reproduce the calculation
-
-```sh
-# Fast symbolic and branch-convention checks
-make verify-symbolic
-
-# Exact sectorwise inversion, covariance, and one-loop reduction
-make verify-new-claims
-
-# Independent polylogarithmic sunset control and printed-sign audit
-make polylog-comparison
-
-# Boundaries, period matrix, PSLQ, coaction, and cut identities
-make reproduce-periods
-
-# Direct and sequential unequal-mass monodromy transports
-make reproduce-monodromies
-
-# Everything, followed by the paper and archived-result checks
-make reproduce
-```
-
-The full reproduction uses 320--400 digit arithmetic, transport buffers up
-to \(\epsilon^8\) or \(\epsilon^{10}\), and high spatial expansion orders.
-It is intentionally much more expensive than `make verify-results`. See
-[`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) before starting it.
-
-## DiffExp2
-
-The submodule is pinned to commit
-`32695898754538977d397b4aceb50aa52691f8ed` from
-[`modulargraph/diffexp_refactored`](https://github.com/modulargraph/diffexp_refactored).
-This revision supplies the endpoint-limit and Laurent-boundary support used
-by the transport scripts.
+The DiffExp method is described in M. Hidding, *DiffExp, a Mathematica
+package for computing Feynman integrals in terms of one-dimensional series
+expansions*, Comput. Phys. Commun. 269 (2021) 108125,
+[arXiv:2006.05510](https://arxiv.org/abs/2006.05510).
